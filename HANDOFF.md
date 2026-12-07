@@ -437,6 +437,12 @@
 
 ## 直近の記録
 
+### 2026-12-08 00:30 Antigravity：むぎ共有テスト環境構築 ＆ omimi自動寸法・既存図照合
+- 状態: 完了
+- 作業: むぎ共有テスト用に `share-list.txt` / `make_allowlist_gitignore.py` / `scan_sensitive.py` を配置し、別 `GIT_DIR`（`D:\AI_workspace_muse.git`）へ対象9ファイルをローカル `commit`（既存 `.git` / `.gitignore` は未変更）。`AGENTS.md` 第10-1節に `MUGI_REQUESTS.md` 確認ルールを追記。さらに `株式会社omimi_本体.pln`（1FL〜3FL）へ `CreateAssociativeDimensions` で計12本の関連付け寸法をテスト配置し、既存展開図PDF（1F〜3F）と照合して `omimi/ログ.md`・`現在地.md` に記録。
+- 根拠: `git --git-dir="D:\AI_workspace_muse.git" ls-files`（9件）、`GetDimensionData` 実測値、および `平面図1F〜3F【展開用】清澄白河.pdf`。
+- 未確認: 共有先 GitHub プライベートリポジトリ URL（`user.name=yukiko-archi` は確認済、PC上に既存リモート/SSH鍵/`gh` CLI なし）。Archicad 上での寸法目視確認と `Ctrl+S` 保存。
+- 次の行動: ユーザー確認後に GitHub プライベートリポジトリ URL へ `push` 実施、および omimi 外壁オフセット（`+260〜265mm` 差）の調整要否判断。
 ### 2026-12-04 02:07 Google Drive全面書込禁止・命名ルール一本化・代官山寿司図面整理＆一日の締め
 - 状態：完了
 - 作業：お店の工務店のGoogle Drive運用を「全面書き込み禁止・読み取り専用」へ改定し、旧共有Drive URL削除・旧同期スクリプト3本アーカイブ、`AGENTS.md` と関連4スキル（`komuten-file-organizer` / `komuten-project-starter` / `komuten-message-checker` / `komuten-risk-auditor`）を更新。`komuten-project-starter` に案件専用共有Drive URL記録（閲覧専用）・必須4点セット（`内装仕上表` / `厨房機器一覧` / `その他一覧表` / `建具表`）未作成リマインド・`.pln`推測入力禁止・一気通貫パイプライン案内を組み込み。作成図面命名ルールを `[作成図面]_プロジェクトナンバー_日付_阿部作成` へ統一し、`komuten-file-organizer` の重複を `AGENTS.md` 参照へ一本化。`00_INBOX\平面図.pdf`（12/4 01:24版・12頁）をD正本 `代官山寿司\図面\[作成図面]_p2600023_20261204_阿部作成.pdf` へ整理し、テンプレート注意事項メモ配置タスク（`dec_049`）を登録。
