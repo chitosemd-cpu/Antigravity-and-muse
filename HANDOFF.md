@@ -437,6 +437,12 @@
 
 ## 直近の記録
 
+### 2026-12-08 10:42 Antigravity：パンフイラスト配置・むぎGitHub初回push・omimi 2F/3Fレイアウト追加
+- 状態: 完了
+- 作業: パンフレット（`DAHdB2iz8u4`）へ人物6点＋アイテム10点の背景透過PNG（計16点）を作成・うち10点をP1/P2/P4/P5/P6/P7へ配置保存。共有用 `D:\AI_workspace_muse.git` を `https://github.com/chitosemd-cpu/Antigravity-and-muse`（`master`）へ初回 `push` 完了。`株式会社omimi_本体.pln` に `2FL`/`3FL` ビューと `A-02 2階平面図`・`A-03 3階平面図` レイアウトを作成し、`WORK_LOG.md` へ全作業を記録。
+- 根拠: Canva `commit` 応答（`2475252527279498425`）、`git ls-remote origin`（`Antigravity-and-muse`）、Tapir `CreateLayout`/`CreateDrawings` 応答。
+- 未確認: `株式会社omimi_本体.pln` の `Ctrl+S` 保存、omimi 外壁オフセット（`+260〜265mm` 差）の調整要否、むぎ側の `Antigravity-and-muse` 読取確認。
+- 次の行動: 新チャットにて ①むぎからの `Antigravity-and-muse` 読取確認・`MUGI_REQUESTS.md` テスト、②omimi の `Ctrl+S` 保存・外壁調整・4階層寸法仕上げ、③パンフ残6点イラスト確認を進める。
 ### 2026-12-08 00:30 Antigravity：むぎ共有テスト環境構築 ＆ omimi自動寸法・既存図照合
 - 状態: 完了
 - 作業: むぎ共有テスト用に `share-list.txt` / `make_allowlist_gitignore.py` / `scan_sensitive.py` を配置し、別 `GIT_DIR`（`D:\AI_workspace_muse.git`）へ対象9ファイルをローカル `commit`（既存 `.git` / `.gitignore` は未変更）。`AGENTS.md` 第10-1節に `MUGI_REQUESTS.md` 確認ルールを追記。さらに `株式会社omimi_本体.pln`（1FL〜3FL）へ `CreateAssociativeDimensions` で計12本の関連付け寸法をテスト配置し、既存展開図PDF（1F〜3F）と照合して `omimi/ログ.md`・`現在地.md` に記録。
