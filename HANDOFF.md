@@ -5,6 +5,39 @@
 
 ## 現在の引継ぎ
 
+- **【2026-12-09 11:04 記録】むぎ連携（`REQ-20261208-002`・`003`・`004`）完了 ＆ 公式Instagram運用方針適用**：
+  - **`[REQ-20261208-002]`（Gmail・LINE・Slackの読み取り調査結果）**：
+    - **Gmail**：`tools/google_bridge/google_bridge.js` で即時読み取り可能（スター取得テスト成功、`START_HERE.md` / `AGENTS.md` §8準拠）。
+    - **LINE**：公式API（Messaging API）ではBot参加外の既存トーク・履歴は読取不可のため、現行のPC版LINE UIA読取（`cua-driver` / `tools/line_reader/line_reader.py`、既読回避モードA/B運用）が現実解。
+    - **Slack**：`tools/slack_reader/slack_collector.mjs`（`xoxc-` + Cookie・読み取り専用）で即時取得可能。公式Slack App（`xoxp-` ＋ `search:read` 等推奨）へ移行する場合はワークスペース管理者の認可操作が必要。
+  - **`[REQ-20261208-003]`（`instagram/` 受け場所づくり完了）**：
+    - `D:\AI_workspace\instagram\` および [`instagram/README.md`](file:///D:/AI_workspace/instagram/README.md) を作成し、`D:\AI_workspace_muse.git\info\exclude` へ `!/instagram/` 例外設定を追加。
+  - **`[REQ-20261208-004]`（2026-12-09 Instagram投稿案作成完了・紫式部／聖徳太子チーム）**：
+    - 自社ブランド（ちとせメタバースデザイン・二級建築士・気さくな口調・NGライン厳守）で完全新作AIパース2枚（1080×1350・4:5）と投稿メモを [`instagram/20261209_ai-persp.md`](file:///D:/AI_workspace/instagram/20261209_ai-persp.md) へ配置済み（本日 12/9 19:30 投稿予定案）。
+  - **公式Instagram運用方針の恒久反映**：[`AI_PROFILE.md`](file:///D:/AI_workspace/AI_PROFILE.md) および [`insta-team-orchestrator/SKILL.md`](file:///D:/AI_workspace/.agents/skills/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/insta-team-orchestrator/SKILL.md) へ、二級建築士・対応エリア（施工：岡山県内／オンライン全国：AIパース＆DIYアドバイス）・NGライン（物件特定情報・取引先名・金額断定）を統合済み。
+
+- **【2026-12-09 10:28 記録】Canvaパンフレット更新・Obsidian手書きメモ基盤・SNS集客自社パース生成・むぎ新着3件調査（次チャット引継ぎ）**：
+  - **Canva「空き家活用の手引き」（`DAHdB2iz8u4`）**：
+    - P2・P5・P7のイラスト差し替え（`I-01`, `I-04`, `I-05`）を確定保存完了（`commit` / `transaction_id: 8394108436141019964`）。
+    - P2・P6・P7の `I-02`（テーブル相談）を既存素材（`B-01` テーブル `MAHdJe7r2mY` ＋ 人物3名）で合成し確定保存完了（`commit` / `transaction_id: 1483334809793363248`）。
+    - **残タスク**：`I-03`（P6中右：DIY壁抜き注意）は当時画像生成API制限（HTTP 503）のため未生成・未差し替え。
+  - **Obsidian × ワコム手書きメモ × AI連携（Phase 1土台完了）**：
+    - 仮置きフォルダ [`00_INBOX/手書きメモ/`](file:///D:/AI_workspace/00_INBOX/手書きメモ/) および初心者向け手順書 [`Obsidian_ワコム手書きメモ_AI連携ガイド.md`](file:///D:/AI_workspace/_ai/guides/Obsidian_%E3%83%AF%E3%82%B3%E3%83%A0%E6%89%8B%E6%9B%B8%E3%81%8D%E3%83%A1%E3%83%A2_AI%E9%80%A3%E6%90%BA%E3%82%AC%E3%82%A4%E3%83%89.md) を作成。
+    - ユーザー承認に基づき、`D:\AI_workspace` 1本へVault統一。入れ子 `.obsidian` 2件（`projects\.obsidian`, `.agents\skills\.obsidian`）を `D:\AI_workspace\_archive\obsidian_nested_backup_20261208\` へ退避し、[`app.json`](file:///D:/AI_workspace/.obsidian/app.json) に `userIgnoreFilters`（19件）を登録。
+    - 本日（12/9）タスク `dec_059`（[`status.json`](file:///D:/AI_workspace/.agents/office/status.json) ＋ Google Tasks `eGlKYnJPV3I3U3pSUTNQbg`）「ワコムの無限メモ（Excalidraw）設定を行う」を登録済み。
+  - **SNS集客チーム始動 ＆ 自社用AIパース作成（古民家×15坪ジーンズ専門店）**：
+    - 葛飾北斎による内観・外観プロンプト設計、諸葛亮孔明×紫式部によるSNS集客導線・Instagram投稿案を作成。
+    - 取引先「お店の工務店」用パースは不使用とし、阿部さん自社SNS用の完全新作AIパース2カットを生成・目視検品完了：
+      - 内観：[20261209_kominka_jeans_interior_1796767625638.jpg](file:///C:/Users/inaka/.gemini/antigravity/brain/30e64690-a571-4f83-a87f-f85e135d3982/20261209_kominka_jeans_interior_1796767625638.jpg)
+      - 外観（長屋・平入り構造整合版）：[20261209_kominka_jeans_facade_nagaya_v2_1796768760404.jpg](file:///C:/Users/inaka/.gemini/antigravity/brain/30e64690-a571-4f83-a87f-f85e135d3982/20261209_kominka_jeans_facade_nagaya_v2_1796768760404.jpg)
+  - **むぎ（Muse）連携確認（`D:\AI_workspace_muse.git` / `Antigravity-and-muse`）**：
+    - リモート `origin/master`（`041f5ad`）で `[x] REQ-20261208-001` 完了確認、新着3件（`REQ-20261208-002`〜`004`）を確認（ローカル未 `pull`）。
+    - `002`（Gmail/LINE/Slack読取調査）完了、`003`（`instagram/`受け場所仕様・`README.md`案）準備済み。
+  - **次の一手（本日 12/9 以降）**：
+    1. 上記自社新作パース2枚でのユーザー最終OK後、`D:\AI_workspace_muse.git` から `pull --ff-only origin master` → `info/exclude` に `!/instagram/` 追記 → `instagram/` 作成＆投稿素材配置 → `HANDOFF.md` 記録・`push`（`REQ-20261208-002`〜`004` 完了）。※`D:\AI_workspace\.git`（破損オブジェクトあり）は触らない。
+    2. タスク `dec_059`（Obsidian Excalidraw 導入＋ワコムペン設定）の実施。
+    3. Canvaパンフレット `DAHdB2iz8u4` 残1点 `I-03`（P6中右：壁抜き注意）の生成・差し替え。
+
 - **【2026-12-07 09:06 記録】TMS（メタバース_オルソ村保守）USB受領・ワールド保管 ＆ 動作確認（次チャット引継ぎ）**：
   - **USBデータ保管完了（12/06）**：`E:\`（`SUNEAST`）の全実データを [02_ワールド情報](file:///D:/AI_workspace/projects/02_自社事業・マーケ/メタバース_オルソ村保守/02_ワールド情報) へ保管完了（案1：501,934ファイル / 92.69 GiB / FAILED 0）。全14ワールドが `Unity 2022.3.60f1` であることを確認。
   - **作業環境・技術確認（12/07）**：
