@@ -5,21 +5,109 @@
 
 ## 現在の引継ぎ
 
-- **【2026-12-16 16:10 記録】むぎ連携ルール反映（`REQ-20261215-001/002`）・omimi提案書（外観昼夜＆内観8枚＆11:50図面）完成・FIGHT CLUB BASE立上げ＆仮3DCG・支部会館質問追加・代官山INBOX整理**：
-  - **むぎ連携（`REQ-20261215-001`・`002`）完了**：
-    - `MUGI_REQUESTS.md` の未対応2件を精査し、[AGENTS.md](file:///D:/AI_workspace/AGENTS.md) 末尾へ `§11 業務フローのプログラム化・疎結合設計ルール` および `§12 むぎ連携・進捗共有と安全ガードレール` を追記。
-    - Tailscale閲覧用のローカル進捗ファイル [status.md](file:///D:/AI_workspace/status.md) を初回作成（ローカル限定・push不要）。
-  - **`omimi（p2600144）` 提案書仕上げ ＆ 最新図面差し替え**：
-    - `00_INBOX` 経由の最新平面図（11:21版 `_2` → 11:50版 `_3`）を正本保存・PNG化し、赤い看板貫通の解消を検図確認のうえ Googleスライド（`1pcBxuVL2nNrZW1V0iqAQwXRYfNJOq2oH80IKBePjePk`）P2〜P4へ差し替え完了。
-    - 外観看板合成パース（昼間版・夜間点灯版）を作成し、Slide 5 へ並列配置。
-    - 出路さんチェックバックPDF（`受領資料/20261215_出路さんチェックバック/`）をSlackから取得・目視確認し、新CG＋追加修正（1Fカウンセリング下がり壁・2枚両引き戸・縦格子ゲート・腰壁なし、2Fプレイルーム絵画各1灯金色横長ブラケット・ベランダ掃き出し窓、3F木製2段クレート・台板なしロゴ、1Fホテル室小型犬・阿部さん作成版ベース、白壁案床600角タイル統一）を反映した内観パース8枚を P6〜P9 へ差し替え完了。
-    - 全10ページの体裁不備（連番 `⑤〜⑨` / `06〜10`、表紙日付 `2026年12月16日`、P2看板重複・P3裏文字「水」削除、P2〜P4/P10暫定注記）を一括修正・サムネイル目視確認済み。残タスク：阿部さん作成中の既存撤去図（1F・2F解体壁明示）受領後の組み込み、およびArchicad上の解体色設定（表現の上書きで `#202` 等へ変更）。
+- **【2026-12-21 01:41 記録】むぎ依頼 `REQ-20261221-001`（家電リスト・化粧品リストの統合）ローカル完了（push確認待ち）**：
+  - **読んだ・実施した作業**：`D:\AI_workspace_muse.git` から `MUGI_REQUESTS.md`（`b0fc7a6`）を fast-forward 取り込みし、`REQ-20261221-001` を実施。
+  - **変更ファイル**：
+    - 家電リスト：[`appliances.json`](file:///D:/AI_workspace/projects/04_%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88%E3%83%BBFAMILY/%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88/%E5%AE%B6%E9%9B%BB%E8%A3%BD%E5%93%81%E7%AE%A1%E7%90%86/data/appliances.json) へ9件を追加（既存 `軟水器` と重複なし、計10件・JSON構文検証OK）。不明型番・容量は推測せず「不明」として記録。
+    - 化粧品リスト：[`美容ログ.md`](file:///D:/AI_workspace/projects/04_%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88%E3%83%BBFAMILY/%E7%BE%8E%E5%AE%B9/%E7%BE%8E%E5%AE%B9%E3%83%AD%E3%82%B0.md) および [`美容/現在地.md`](file:///D:/AI_workspace/projects/04_%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88%E3%83%BBFAMILY/%E7%BE%8E%E5%AE%B9/%E7%8F%BE%E5%9C%A8%E5%9C%B0.md) を更新。`ビオレUV アクアリッチ` は既存項目と重複のため1件に統合、`加水分解カイメン末 Sサイズ` は既存の `天然海綿（カイメン）` と区別して並記、他5件を新規追加。
+  - **未確認・次の行動**：`AGENTS.md` 第12-3節に従い、むぎ連携リポジトリへの `git push` は阿部さんの起床後確認待ち。
+
+- **【2026-12-21 01:38 記録】MacroDroid×Discord LINE連携基盤＆主要4ルーチン（朝・連絡・INBOX・お掃除）プログラム化・疎結合化完了**：
+  - **読んだ・実施した作業**：`workflow-program-decoupler` および `AGENTS.md` 第11節に基づき、トークン消費ゼロで定型収集・診断を行うスクリプト4系統と設定ガイドを新規作成し、対象4スキルをスリム化して `sync_skills.py`（全63件 / `up_count: 4`）で同期完了。
+  - **変更・新規ファイル**：
+    - `config/discord_inbox.json`（Discord `#line-通知受信` チャンネルID設定用）
+    - `docs/MacroDroid_LINE_Discord連携ガイド.md`（MacroDroid設定手順書）
+    - `scripts/tools/collect_morning_brief.mjs`（朝ルーチン一括収集＆`--mode=messages` 連絡突合収集：テスト実行OK、`_index/morning_raw_latest.md`・`_index/komuten_messages_latest.md` 生成確認）
+    - `scripts/tools/organize_inbox_safe.py`（`00_INBOX` 安全仕分け：ファイル名＋PDF1頁目テキスト照合、特定不能時は「要AI目視確認」に分離・ドライラン確認OK）
+    - `scripts/tools/deep_clean_audit.mjs`（`projects/` 不正フォルダ・`00_INBOX` 滞留・コピー重複・7日未更新 `現在地.md`・旧 `X:\` スキル残存の一括診断：実行OK、`_index/deep_clean_audit_latest.md` 生成確認）
+    - スリム化更新：`morning-secretary-organizer/SKILL.md`、`komuten-message-checker/SKILL.md`、`komuten-file-organizer/SKILL.md`、`workspace-deep-cleaner/SKILL.md`
+  - **未確認・次の行動**：阿部さん側でDiscordに `#line-通知受信` チャンネル＆Webhookを作成し、MacroDroidを設定後、チャンネルIDを `config/discord_inbox.json` へ反映する（未設定のため現時点のLINE通知受信は未確認）。
+
+- **【2026-12-21 01:07 記録】第一興商_カラオケ店 最新図面（A-01 平面図）INBOX整理完了**：
+  - **読んだ・実施した作業**：`00_INBOX/図面.pdf`（1頁 `A-01 平面図` 6FL/7FL/8FL 1:100、`189,434 bytes`、SHA-256 `57F06FA8…A674`）を確認し、[`[作成図面]_第一興商_カラオケ店_20261221_阿部作成.pdf`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E7%AC%AC%E4%B8%80%E8%88%88%E5%95%86_%E3%82%AB%E3%83%A9%E3%82%AA%E3%82%B1%E5%BA%97/%E5%9B%B3%E9%9D%A2/%5B%E4%BD%9C%E6%88%90%E5%9B%B3%E9%9D%A2%5D_%E7%AC%AC%E4%B8%80%E8%88%88%E5%95%86_%E3%82%AB%E3%83%A9%E3%82%AA%E3%82%B1%E5%BA%97_20261221_%E9%98%BF%E9%83%A8%E4%BD%9C%E6%88%90.pdf) へ移動・SHA-256一致確認、`現在地.md`・`ログ.md` を更新。
+  - **変更ファイル**：`第一興商_カラオケ店/図面/[作成図面]_第一興商_カラオケ店_20261221_阿部作成.pdf`、`第一興商_カラオケ店/現在地.md`、`第一興商_カラオケ店/ログ.md`、`HANDOFF.md`。
+  - **未確認・次の行動**：プロジェクトナンバー `p2600xxx` は管理シート・台帳上で未確認（必要時に番号へリネーム）。デスクトップの旧 `図面.pdf`（2頁・240,408 bytes）は未削除で残置。
+
+- **【2026-12-19 01:27 完了・重要】むぎ連携のWindows側SSH設定（`REQ-20261215-003`）は対応不要・撤去完了**：
+  - Windows版Museアプリ経由でむぎがPCファイル（`status.md`）を直接読めるようになったため、SSH経由の接続設定は不要。先に手動実行されたSSH設定（鍵ファイル `C:\ProgramData\ssh\administrators_authorized_keys`、FW規則 `OpenSSH-Tailscale`、sshd、OpenSSH Server）を確認・撤去し、元の状態（鍵なし・FW規則なし・sshdなし・OpenSSH.Server=NotPresent、OpenSSH.Clientは既存のまま）に戻した。
+  - `status.md` の更新ルール（作業開始・節目・完了時に上書き）は継続し、むぎはWindows版Museアプリ経由で直接読む。詳細・確認ログは「直近の記録」の `2026-12-19 01:27` 記録を参照。
+- **【2026-12-18 運用方針・聖徳太子メモリ】トークン節約と履歴保持の両立（阿部さん指示）**：
+  - 親（聖徳太子）は意図把握・振り分け・判断・統合に徹し、重い調査・検図・ファイル操作はサブエージェントへ委譲する。子には必要最小限の作業ブリーフだけを渡し、結論・根拠・保存先・未確認・次の一手だけを返させる（サブエージェントには親履歴を自動継承させず、新規コンテキストで実行させる）。
+  - 履歴・記憶は会話の肥大化ではなく、`HANDOFF.md`・案件の `現在地.md`／`ログ.md`・必要に応じて `WORK_LOG.md` に保存する。親チャットが長くなったら台帳を更新して新しいチャットへ移行し、`START_HERE.md` から再開する。
+  - 別ターミナル・別AIセッションへの手動分散は原則不要。詳細ルールは `task-relay-runner/SKILL.md` の「トークン節約と履歴保持の基本方針」に保存済み。
+
+- **【2026-12-18 17:28 記録】omimi最新図面（12/18 17:23版）検図・正本差替完了**：
+  - **実施した作業**：`00_INBOX/平面図.pdf`（全6頁 / `1,054,624 bytes` / SHA-256 `0C704493…2507`）を15:17版と比較検図し、15:17版の不備（解体範囲図への不要寸法混入）が解消されていることを確認。正本を [`[作成図面]_p2600144_20261218_2_阿部作成.pdf`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E4%B8%89%E5%A5%BD4-5-2_%E7%8A%AC%E3%82%88%E3%81%86%E3%81%A1%E3%81%88%E3%82%93%EF%BC%86%E3%83%9B%E3%83%86%E3%83%AB_%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEomimi_p2600144/%E5%9B%B3%E9%9D%A2/%5B%E4%BD%9C%E6%88%90%E5%9B%B3%E9%9D%A2%5D_p2600144_20261218_2_%E9%98%BF%E9%83%A8%E4%BD%9C%E6%88%90.pdf) へ移動・整合確認。検図PNGとレポートは `チェック/20261218_2_図面検図/`。A-01の700寸法追加、A-01〜A-03解体範囲図の不要寸法削除、A-03タイトル位置修正を確認。A-04は3Dクレート表現の差分的変化のみ、A-05/A-06は完全一致。
+  - **次の行動・未完了**：最新図面・一覧表のSlack共有（阿部さん確認待ち）、クレート選定（`dec_097`）、安城カジカワ縦型冷蔵庫再選定（`dec_096`）ほか前回記載の継続事項は変更なし。
+
+- **【2026-12-18 15:47 記録】omimi最新図面（12/18 15:17版）検図・正本整理完了、一覧表「クレート」訂正・同期完了**：
+  - **実施した作業**：`00_INBOX/平面図.pdf`（全6頁 / `1,057,516 bytes` / SHA-256 `8FA90C61…BF60`）を旧17:05版と比較検図し、重大な欠け・文字切れ・誤配置なしで正本 [`[作成図面]_p2600144_20261218_阿部作成.pdf`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E4%B8%89%E5%A5%BD4-5-2_%E7%8A%AC%E3%82%88%E3%81%86%E3%81%A1%E3%81%88%E3%82%93%EF%BC%86%E3%83%9B%E3%83%86%E3%83%AB_%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEomimi_p2600144/%E5%9B%B3%E9%9D%A2/%5B%E4%BD%9C%E6%88%90%E5%9B%B3%E9%9D%A2%5D_p2600144_20261218_%E9%98%BF%E9%83%A8%E4%BD%9C%E6%88%90.pdf) へ移動・整合確認。検図PNGとレポートは `チェック/20261218_図面検図/`。機器・家具・建具一覧表のNo.10を「犬用クードル」→「犬用クレート」へ訂正し、Desktop版・D正本を再同期（SHA-256 `8512B0F1…67E4` 一致、誤記残存0件）。
+  - **次の行動・未完了**：最新図面・一覧表のSlack共有（阿部さん確認待ち）、クレート選定（`dec_097`）、安城カジカワ縦型冷蔵庫再選定（`dec_096`）ほか前回記載の継続事項は変更なし。
+
+- **【2026-12-17 23:17 記録】omimi図面・パース・提案書の出路さん修正反映完了、サブエージェント枠切れ、クレート選定・縦型冷蔵庫選定は未完了（作業終了）**：
+  - **実施した作業**：
+    - **omimi（`p2600144`）**：出路さん12/17指示を `株式会社omimi_本体.pln` へ反映し、17:05版平面図（全6頁）を検図OK。正本は [`[作成図面]_p2600144_20261217_2_阿部作成.pdf`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E4%B8%89%E5%A5%BD4-5-2_%E7%8A%AC%E3%82%88%E3%81%86%E3%81%A1%E3%81%88%E3%82%93%EF%BC%86%E3%83%9B%E3%83%86%E3%83%AB_%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEomimi_p2600144/%E5%9B%B3%E9%9D%A2)（`図面` フォルダ、SHA-256 `9DABC3AD…3D93` 一致確認）。解体範囲ビューは専用レイヤー `2D-32-計画図専用(ペット・ゾーニング)` で非表示化。Googleスライド（`1pcBxuVL2nNrZW1V0iqAQwXRYfNJOq2oH80IKBePjePk`）はP2〜P6・P6〜P9を最新化。外観（昼・夜）の階段修正、カウンセリング内観の奥L字ゲート版パースも作成済み。
+    - **Google連携復旧**（`dec_092` 完了）、**運用改善**（聖徳太子のキャラ別振り分け入口強化、紫式部へ工務店宛て文章ルール追記）。詳細は [WORK_LOG.md](file:///D:/AI_workspace/WORK_LOG.md) 先頭。
+  - **障害**：夕方にサブエージェント（ホームズ・紫式部・ダ・ヴィンチ）が利用枠切れ（429、約68時間でリセット）。以降は親が直接実行。次回起動時は枠回復まで子スレッドの再利用に注意。
+  - **次の行動・未完了**：
+    1. **最新図面PDF・提案書URLの Slack 送信**（阿部さんご自身で実施予定。送信済みかは未確認）。藤さんの「最新の提案資料欲しい」（09:28）への対応を含む。
+    2. **クレート選定（`dec_097`）**：参考画像は木製枠×クリア扉×2段連結の犬舎。Web検索の要約のみで **URLの実在確認は未実施**。出路さん共有 `stanza-i.net/product.php?id=609` も未確認。業務用木目調犬舎（PLAS.co 等）は「確認候補」の段階。
+    3. **安城カジカワ縦型冷蔵庫の再選定（`dec_096`）**：現行 `JCMR-1280F2-1`（W1200×D800×H1950）と同程度の幅・高さで奥行600クラス、容量の減少量比較。**未着手**。
+    4. **屋外階段**（Archicad `Ctrl+S` 保存済みかは未確認）、`omimi` 本体PLNの保存状態の確認。
+    5. 既存の継続：`dec_087`（公式LINE Bot GAS反映）、`dec_088`（Instagramプロフィール）、`dec_090`（安城カジカワ電気・配管図面の要否確認）、`dec_083`（Tailscale/SSH）、`dec_089`（Archicad発行セット）。
+    6. 千利休診断の対応待ち：`お店の工務店/GEMINI.md` の旧Google Drive同期記述の削除、`check_doc_duplication.mjs` の誤検知除外、`00_INBOX` 47.5GBの整理判断。
+
+- **【2026-12-17 08:33 記録】朝ルーチン完了、omimi最新図面＆UB構成図Slack共有完了、Google連携復旧、聖徳太子(task-relay-runner)＆紫式部ルール改善（阿部さん休憩入り）**：
+  - **読んだ・実施した作業**：
+    - **朝ルーチン ＆ Google連携復旧（`dec_092` 完了）**：13偉人バーチャルオフィス起動・同期、`sync_health_to_log.mjs`（12/17睡眠 5h01m）反映、`reauth.mjs` 再認可で `google_token.json` 更新・Googleカレンダー（12/17 `15:45〜16:45 個人懇談（中学校）` / `17:00〜19:00 【TMS オルソ村】認証対応`）＆ Google Tasks 双方向同期（未完了36件）復旧。
+    - **`omimi（p2600144）` 検図・整理・Slack共有（`dec_085`・`dec_086` 完了）**：`00_INBOX\平面図.pdf`（12/17 01:12版 6P）の `A-03` 誤配置解消をダ・ヴィンチが目視検図し、正本 [`[作成図面]_p2600144_20261217_阿部作成.pdf`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E4%B8%89%E5%A5%BD4-5-2_%E7%8A%AC%E3%82%88%E3%81%86%E3%81%A1%E3%81%88%E3%82%93%EF%BC%86%E3%83%9B%E3%83%86%E3%83%AB_%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEomimi_p2600144/%E5%9B%B3%E9%9D%A2/%5B%E4%BD%9C%E6%88%90%E5%9B%B3%E9%9D%A2%5D_p2600144_20261217_%E9%98%BF%E9%83%A8%E4%BD%9C%E6%88%90.pdf) へ移動（SHA-256一致検証済）・`現在地.md`/`ログ.md` 更新。秀吉が `#設計グループ`（`omimi` スレッド）へ平面図PDF（`F0CU6NU668G`）と [`保健所相談用_UBトリミング台構成図.png`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E4%B8%89%E5%A5%BD4-5-2_%E7%8A%AC%E3%82%88%E3%81%86%E3%81%A1%E3%81%88%E3%82%93%EF%BC%86%E3%83%9B%E3%83%86%E3%83%AB_%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEomimi_p2600144/%E6%A4%9C%E8%A8%8E%E8%B3%87%E6%96%99/%E4%BF%9D%E5%81%A5%E6%89%80%E7%9B%B8%E8%AB%87%E7%94%A8_UB%E3%83%88%E3%83%AA%E3%83%9F%E3%83%B3%E3%82%B0%E5%8F%B0%E6%A7%8B%E6%88%90%E5%9B%B3.png)（`F0CTE9A5TUH`）を送信・着弾確認。
+    - **安城カジカワ（`p2600056`）・LINE仕事グループ・TMS（オルソ村）**：貴建・前田様工程表（12/21〜配線・配管工事）を [`現在地.md`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%AE%89%E5%9F%8E%E5%B8%82_%E3%82%AB%E3%82%B8%E3%82%AB%E3%83%AF_p2600056/%E7%8F%BE%E5%9C%A8%E5%9C%B0.md) へ記録＆ `dec_090` 登録。LINE `【施工G】安城焼き菓子屋`・`【社内G】愛知安城カジカワ様` をフル読取（12/14に出路さん・前田様通話済み、現状作図指示なし）。TMS Wix管理URL（`32de9755-dad4-4d2c-88ff-a673fec82655`）を [メタバース_オルソ村保守/現在地.md](file:///D:/AI_workspace/projects/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1/%E3%83%A1%E3%82%BF%E3%83%90%E3%83%BC%E3%82%B9_%E3%82%AA%E3%83%AB%E3%82%BD%E6%9D%91%E4%BF%9D%E5%AE%88/%E7%8F%BE%E5%9C%A8%E5%9C%B0.md) へ記録（`dec_091`・`dec_093` 完了）。
+    - **運用改善**：`START_HERE.md` / `task-relay-runner/SKILL.md` / `morning-secretary-organizer/SKILL.md` のキャラ別振り分けトリガーを強化し、[`murasaki-shikibu.md`](file:///D:/AI_workspace/.agents/agents/murasaki-shikibu.md) へ「お店の工務店宛て文章ルール（挨拶なし・シンプル箇条書き・番号付き質問）」を追記。
+  - **次の行動**：休憩後、阿部さんの指示に応じて `dec_087`（公式LINE Bot GAS反映）・`dec_088`（Instagramプロフィール）・`dec_090`（安城カジカワ出路さん確認）・`dec_083`（Tailscale/SSH）・`dec_089`（Archicad発行セット）等へ進む。
+
+- **【2026-12-17 07:24 記録】omimi UB案＆凡例66件修復、Archicad公式テンプレE-1＆XML45件修正、Health API復旧、むぎ連携・LINE/タスク点検、家電管理新設（`2026-12-16 23:09 〜 2026-12-17 07:24`）**：
+  - **読んだ・実施した作業**：
+    - **`omimi（p2600144）`**：1F既存UB残し＋逆L字木製フタ＋脚カット台＆1F洗面所専用ドッグバス案を具体化（`dec_084` 更新）。保健所相談用図解 [`検討資料/保健所相談用_UBトリミング台構成図.png`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E4%B8%89%E5%A5%BD4-5-2_%E7%8A%AC%E3%82%88%E3%81%86%E3%81%A1%E3%81%88%E3%82%93%EF%BC%86%E3%83%9B%E3%83%86%E3%83%AB_%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEomimi_p2600144/%E6%A4%9C%E8%A8%8E%E8%B3%87%E6%96%99/%E4%BF%9D%E5%81%A5%E6%89%80%E7%9B%B8%E8%AB%87%E7%94%A8_UB%E3%83%88%E3%83%AA%E3%83%9F%E3%83%B3%E3%82%B0%E5%8F%B0%E6%A7%8B%E6%88%90%E5%9B%B3.png)（UBサイズ表記削除版）を作成。`株式会社omimi_本体.pln`（Port `19723`）へ `E-1 電気設備図` を適用し、凡例ワークシート記号33件＆2D見本線33件を正規ペン色（`#201〜#210`）へ自動修復（不一致0件確認／保存状態は未確認）。`dec_085`・`dec_086` を登録。
+    - **Archicad公式テンプレート ＆ スキル同期**：代官山PLN（Port `19724`）から `E-1` を抽出し、`archicad-komuten-drawing-template` 関連・`komuten_sketch_to_tapir.py` 等を同期更新して `sync_skills.py`（63スキル）を実行。公式テンプレート（Port `19725`）へ `E-1` を適用し、阿部さんにより `Ctrl+S` 保存済み（事前バックアップ：[`_archive/template_backups/`](file:///D:/AI_workspace/_archive/template_backups/)）。[`_template/【お店の】設備記号_お気に入り.prefs/AddPars/`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/_template/%E3%80%90%E3%81%8A%E5%BA%97%E3%81%AE%E3%80%91%E8%A8%AD%E5%82%99%E8%A8%98%E5%8F%B7_%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A.prefs/AddPars) 内の `.xml` 45ファイルを正規ペン色へ修正（45/45一致確認）。`dec_089`（フェーズ別発行セット）を追加。
+    - **Google Health API**：`test_health_api.mjs --auth` で再認可完了後、`sync_health_to_log.mjs --backfill --write-log` で全711日分を同期（[`頭痛・体調ログ.md`](file:///D:/AI_workspace/projects/04_%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88%E3%83%BBFAMILY/%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88/%E5%81%A5%E5%BA%B7%E7%AE%A1%E7%90%86/%E9%A0%AD%E7%97%9B%E3%83%BB%E4%BD%93%E8%AA%BF%E3%83%AD%E3%82%B0.md) 更新）、`dec_082` クローズ。
+    - **むぎ連携・スキル整備**：[`workflow-program-decoupler/SKILL.md`](file:///D:/AI_workspace/.agents/skills/03_%E5%9F%BA%E7%9B%A4%E3%83%BB%E5%A4%9C%E9%96%93%E8%87%AA%E5%8B%95%E5%8C%96%E3%83%BB%E3%83%84%E3%83%BC%E3%83%AB/workflow-program-decoupler/SKILL.md) 新設 ＆ [`harness-installer/SKILL.md`](file:///D:/AI_workspace/.agents/skills/03_%E5%9F%BA%E7%9B%A4%E3%83%BB%E5%A4%9C%E9%96%93%E8%87%AA%E5%8B%95%E5%8C%96%E3%83%BB%E3%83%84%E3%83%BC%E3%83%AB/harness-installer/SKILL.md) L75へ1行参照追記。`MUGI_REQUESTS.md` 未着手0件確認。Tailscale は `chitose.m.d@gmail.com` で Tailnet 管理画面作成＆PC側 `tailscale logout` 済み。
+    - **公式LINE むぎヒアリングBot（`dec_075`）・代官山GT→カジカワ・`dec_039` 確認**：Bot は GAS版切替＆12/15実機LINEで `DESIGN_STEP2` まで疎通済み確認。代官山GT→カジカワは 12/10〜11 LINE `【設計】お店の工務店` で社内合意済み。`dec_039`（東京企画）は 12/12〜13 にA企画（AA企画）有岡さんへデータ転送記録はあるが東京企画見積り取り下げ明記が未確認のため保留。
+    - **プライベート家電管理**：[`projects/04_プライベート・FAMILY/プライベート/家電製品管理/`](file:///D:/AI_workspace/projects/04_%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88%E3%83%BBFAMILY/%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88/%E5%AE%B6%E9%9B%BB%E8%A3%BD%E5%93%81%E7%AE%A1%E7%90%86/)（`index.html`, `server.py`, `家電管理を開く.bat`, `data/appliances.json`, `records/軟水器_Fleck5600.md`）を新設し、軟水器（Pentair Fleck 5600）第1号登録・GET 200テスト済み。
+  - **変更ファイル**：`HANDOFF.md`, `WORK_LOG.md`, `status.md`, `status.json`, `omimi/現在地.md`・`ログ.md`・`検討資料/保健所相談用_UBトリミング台構成図.png`, `_template/【お店の】設備記号_お気に入り.prefs/AddPars/*.xml`（45件）, `_archive/template_backups/...`, `archicad-komuten-drawing-template` 関連・`komuten_sketch_to_tapir.py`, `workflow-program-decoupler/SKILL.md`, `harness-installer/SKILL.md`, `頭痛・体調ログ.md`, `家電製品管理/*`。
+  - **次の行動・残タスク・未確認事項**：
+    1. `dec_085`：出路さんへ Slack で UB トリミング台構成図を共有・相談（12/17）。
+    2. `dec_086`：`omimi` 凡例の Archicad 保存確認後、新図面を書き出して `00_INBOX` 整理・出路さんへ Slack 送信（12/17）。
+    3. 公式テンプレ `.pln` 側の凡例修復（モデルを開いて実施）＆ `dec_089`（フェーズ別発行セット・PDF冊子化設定）。
+    4. Tailscale Auth key 接続 ＆ `【管理者実行】むぎ連携SSH設定.bat` 実行（`dec_083`）。
+    5. `dec_039`（東京企画）を A企画有岡さん引き継ぎ済みとして削除してよいか確認。
+    6. `dec_075`（公式LINE むぎヒアリングBot）の完走テスト（台帳追記＆メール通知確認）。
+    7. **未確認**：`omimi` `株式会社omimi_本体.pln` 凡例修復後の保存状態、家電管理ツールのブラウザ実機表示＆POST保存動作、LINE未読ルーム（`【社内G】愛知安城カジカワ様` 等）。
+
+- **【2026-12-17 01:30 記録】ちとせメタバースデザイン 営業作戦会議（諸葛亮孔明・軍配）：公式LINE×無料AIパース×3万円フロント商品導線構築**：
+  - **全体導線確定**：`Instagram（認知） → 公式LINE（写真1枚でAI改装イメージ無料プレゼント・半自動開始） → むぎヒアリングBot → フロント商品「プロの本気 1プラン作成」（30,000円税別 / 33,000円税込、本設計時は期限なしで全額充当、Square決済/銀行振込） → 本設計（岡山県内）/ 継続DIY（全国）`。
+  - **作成・改修成果物**：
+    - フロント商品案内文：[フロント商品_3万円1プラン作成_案内文.md](file:///D:/AI_workspace/projects/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1/%E5%85%AC%E5%BC%8FLINE_%E3%82%80%E3%81%8E%E3%83%92%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0Bot/%E5%AE%8C%E6%88%90%E5%93%81/%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%95%86%E5%93%81_3%E4%B8%87%E5%86%861%E3%83%97%E3%83%A9%E3%83%B3%E4%BD%9C%E6%88%90_%E6%A1%88%E5%86%85%E6%96%87.md)（本文中の「二級建築士」表現は自然化済み）。
+    - Bot改修：[`gas/Code.gs`](file:///D:/AI_workspace/projects/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1/%E5%85%AC%E5%BC%8FLINE_%E3%82%80%E3%81%8E%E3%83%92%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0Bot/gas/Code.gs) へ無料AIパース特典案内・5番メニュー・`1プラン希望`トリガー追加＆`**`除去（`node` 構文チェック `SYNTAX OK`）。
+    - Instagram導線：[Instagramプロフィール_LINE誘導文案.md](file:///D:/AI_workspace/projects/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1/%E5%85%AC%E5%BC%8FLINE_%E3%82%80%E3%81%8E%E3%83%92%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0Bot/%E5%AE%8C%E6%88%90%E5%93%81/Instagram%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB_LINE%E8%AA%98%E5%B0%8E%E6%96%87%E6%A1%88.md)（プロフィールは案B採用）。
+  - **明日タスク登録済み**：`dec_087`（GAS反映・再デプロイ）、`dec_088`（Instagramプロフィール更新）。未確認・公開前作業はSquare決済リンクURL差し込みと公式HP特商法リンク確認。
+
+- **【2026-12-16 22:08 記録】omimi提案書（外観昼夜・内観8枚・最新図面・表記統一）完成＆22:03版図面検図、FIGHT CLUB BASE立上げ＆仮3DCG、むぎ連携・支部会館・代官山INBOX整理**：
+  - **`omimi（p2600144）` 提案書仕上げ ＆ 図面整理・検図**：
+    - `00_INBOX` 経由の最新図面（11:21版 `_2` → 11:50版 `_3` → 19:45版 `_4` → 22:03版 `_5`）を正本保存・PNG化・目視検図。
+    - Googleスライド（`1pcBxuVL2nNrZW1V0iqAQwXRYfNJOq2oH80IKBePjePk`）へ、外観看板パース（昼・夜並列、Slide 5）、出路さんチェックバック反映済みの内観パース8枚（P6〜P9）、最新1F計画図（`19:45版 _4`、`トリミングエリア 4.00 m²`・`トリミング台 800×500`）を差し替え、全10ページの体裁不備（連番 `⑤〜⑨` / `06〜10`、表紙日付 `2026年12月16日`、P2看板重複・P3裏文字「水」削除、P2〜P4/P10暫定注記）および P6〜P9 の「現行」「`#B5654A`」表記削除（`オフホワイト案（生成り）` / `テラコッタ案`）を完了・サムネイル目視確認済み。
+    - **検討事項追加（`dec_084`）**：1F既存UBは原状回復のため残置し、浴槽内に着脱式の犬用介護台を設置する案を `現在地.md`/`ログ.md`/ダッシュボードへ登録。
+    - **残タスク（Slack送信確認待ち）**：`22:03版 _5`（`[作成図面]_p2600144_20261216_5_阿部作成.pdf`）にて、`A-03`（3階平面図）右側に誤って `1階解体範囲 1:70` が配置されていることを検出したため、出路さん宛て Slack 投稿は直前で保留中（`A-03` 修正後に再提出か、現状版で送信か確認待ち）。
   - **`FIGHT CLUB BASE（p2600148）` 新規立ち上げ ＆ 仮3DCG作成**：
     - 正式フォルダ [`茨城県水戸市_ゲームセンター_FIGHTCLUB BASE_p2600148`](file:///D:/AI_workspace/projects/01_%E5%BB%BA%E7%AF%89%E3%83%BB%E7%8F%BE%E5%A0%B4%E5%8F%97%E8%A8%B7/%E3%81%8A%E5%BA%97%E3%81%AE%E5%B7%A5%E5%8B%99%E5%BA%97/%E8%8C%A8%E5%9F%8C%E7%9C%8C%E6%B0%B4%E6%88%B8%E5%B8%82_%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC_FIGHTCLUB%20BASE_p2600148) を作成（[PROJECT_INDEX.md](file:///D:/AI_workspace/PROJECT_INDEX.md) 登録済み）、Slack共有資料一式を格納。12/21現調前の仮定階高にて Blender 4.4 で仮白模型（`.blend`/`.glb`/`.obj`＋確認PNG 6枚）を生成完了。
-  - **その他完了事項**：
-    - 支部会館AIイベント：`想定質問集_建築士先生_生の会話テスト.md` へ建築基準法15問を追加（計40問）、社内規定デモ中止を `現在地.md`/`ログ.md`/`企画メモ` へ反映。
-    - 代官山寿司（`p2600023`）：`00_INBOX` PDF 3件を公式命名で整理・SHA-256確認・`dec_080` 完了。
-    - TMSオルソ村：12/17 17:00〜19:00 の認証対応予定を Googleカレンダー登録完了。ダッシュボード `dec_074`（AA企画・担当外）を解消。
+  - **むぎ連携（`REQ-20261215-001`・`002` 完了＆push済み / `003` 準備済み）**：
+    - [AGENTS.md](file:///D:/AI_workspace/AGENTS.md) へ `§11`・`§12` を追記、ローカル [status.md](file:///D:/AI_workspace/status.md) を作成し、`Antigravity-and-muse`（`46e9cbc`）へ push 完了（`dec_081` 解消）。
+    - 新着 `REQ-20261215-003`（Windows SSH設定）用に [setup_mugi_ssh.ps1](file:///D:/AI_workspace/scripts/tools/setup_mugi_ssh.ps1) / [【管理者実行】むぎ連携SSH設定.bat](file:///D:/AI_workspace/scripts/tools/%E3%80%90%E7%AE%A1%E7%90%86%E8%80%85%E5%AE%9F%E8%A1%8C%E3%80%91%E3%82%80%E3%81%8E%E9%80%A3%E6%90%BASS%E8%A8%AD%E5%AE%9A.bat) を作成（Tailscale導入＆管理者実行待ち：`dec_083`）。
+  - **その他完了事項 ＆ 残タスク**：
+    - 支部会館AIイベント：`想定質問集_建築士先生_生の会話テスト.md` へ建築基準法15問を追加（計40問）、社内規定デモ中止を台帳反映。
+    - 代官山寿司（`p2600023`）：`00_INBOX` PDF 3件を公式命名で整理・`dec_080` 解消。
+    - TMSオルソ村：12/17 17:00〜19:00 認証対応予定を Googleカレンダー登録完了。
+    - 残タスク：`dec_074`（AA企画・担当外）解消済み。`dec_082`（Google Health API OAuth再認可）・`dec_083`（Tailscale導入＆SSH設定）・`dec_084`（omimi UB残置＋介護台検討）は継続。
+    - **運用ルール改定（23:05 追記）**：[`task-relay-runner/SKILL.md`](file:///D:/AI_workspace/.agents/skills/03_%E5%9F%BA%E7%9B%A4%E3%83%BB%E5%A4%9C%E9%96%93%E8%87%AA%E5%8B%95%E5%8C%96%E3%83%BB%E3%83%84%E3%83%BC%E3%83%AB/task-relay-runner/SKILL.md) を案A（親＝超軽量司令塔・キャラ別専属スレッド常駐＋`send_message`継続＋`conversation://` リンク＆担当記憶表の毎回提示）へ更新。
 
 - **【2026-12-16 00:48 記録】omimi最新図面検図・Googleスライド更新、代官山寿司パースStep1＆材質カタログDドライブ化、ローカル縦書きOCR環境構築（次チャット引継ぎ）**：
   - **`omimi（p2600144）` 検図 ＆ Googleスライド反映**：
@@ -527,6 +615,13 @@
 
 ## 直近の記録
 
+### 2026-12-19 01:27 担当AI：聖徳太子（Codex）：むぎ連携SSH設定の撤去・REQ-20261215-003対応不要記録
+
+- 状態: 完了
+- 作業: REQ-20261215-003（Windows側SSH設定）は、Windows版Museアプリ経由でむぎがPCファイル（status.md）を直接読めるようになったため不要と記録し、先に手動実行されたSSH設定を撤去した。作業前確認（2026-12-19 01:01 JST、管理者昇格）：sshdサービス・HKLM:\SYSTEM\CurrentControlSet\Services\sshd・sshd.exe・sshd_config・22番待受・sshdプロセスはいずれも存在せず、FW規則「OpenSSH-Tailscale」もActiveStore/PersistentStore/netshに無し（既存のTailscale-Processのみ）。鍵ファイル C:\ProgramData\ssh\administrators_authorized_keys は88 bytesで本日00:52:54作成、内容は末尾が hatch の公開鍵1行＋空行のみ。OpenSSH.Server~~~~0.0.1.0 はState=Stagedで、DISM/CBSログにより本日00:45:58開始のDismAddCapabilityが00:52:31に0x800f081f（CBS_E_SOURCE_MISSING）で失敗し、元のAbsentからStagedだけ残ったと確認（OpenSSH.ClientはInstalledで既存のまま）。撤去実行（2026-12-19 01:14:59-01:15:15 JST、管理者昇格）：鍵ファイルから hatch 行を除去・空になったためファイル削除（C:\ProgramData\ssh ディレクトリは2024-04-01作成の既存のため空のまま保持）、FW規則は存在しないため操作不要、sshdサービスは存在しないため停止・起動種別変更不要、StagedのOpenSSH.Server~~~~0.0.1.0をRemove-WindowsCapability -Onlineで撤去（Online=True, RestartNeeded=False, 変更後State=NotPresent）。status.md更新ルール（REQ-20261215-002：開始・節目・完了で上書き）は継続し、むぎはWindows版Museアプリ経由でstatus.mdを直接読む。保存先：D:\AI_workspace\HANDOFF.md、D:\AI_workspace\status.md。
+- 根拠: 作業前確認ログ D:\AI_workspace\_scratch\ssh_audit_admin.txt（2026-12-19 01:01:05-01:01:23 JST）および D:\AI_workspace\_scratch\ssh_capability_check.txt（01:01:43-01:01:50 JST、State=Staged・servicing package作成時刻2026-12-19 00:51:56-00:51:59・CBS/DISMログ確認）、撤去実行ログ D:\AI_workspace\_scratch\ssh_cleanup_admin.txt（01:14:59-01:15:15 JST）。撤去後の独立再確認（01:16:00 JST）：C:\ProgramData\ssh\administrators_authorized_keys=False、C:\ProgramData\ssh 空、sshdサービスNOT FOUND、sshd.exe=False、FW規則OpenSSH-Tailscale=NOT FOUND、TCP/22待受なし、sshdプロセスなし。OpenSSH.Server=NotPresent、OpenSSH.Client=Installed。
+- 未確認: なし
+- 次の行動: なし
 ### 2026-12-15 19:33 Antigravity（聖徳太子・各スタッフ）：朝ルーチン・Archicadマテリアル修正・Slack確認・公式LINE むぎヒアリングBot構築・支部会館AIイベント準備
 - 状態: 完了
 - 作業: ①朝ルーチン実行・`D:\AI_workspace_muse.git` から `1948307`（`MUGI_REQUESTS.md` `REQ-20261208-002〜004` 完了）を取込み、`morning-secretary-organizer/SKILL.md` へむぎ連携チェックを組込。②Archicad `[3D図面・作業中]_代官山寿司_本体２.pln` の厨房機器・家具 GDLマテリアル29件（`17件+12件`）を修正。③Slack 12/15定例MTG確認＆`dec_073`・`dec_074` 登録。④`harness-installer` で `projects/02_自社事業・マーケ/公式LINE_むぎヒアリングBot/` 構築、`PROJECT_INDEX.md` 登録、`gas/Code.gs` 作成（`SYNTAX_OK`）、公式LINE（`ちとせメタバースデザイン` `@355ubbju` / ID `2013194647`）Messaging API有効化・GAS Webhook URL登録・Webhookオン設定、`dec_075` 登録。⑤Discord「東本 隼之（ファルコン）, たろう」グループDM確認、`dec_076`〜`dec_079` 登録、`支部会館/イベント企画_建築士会AI仕事効率化/` へ `想定質問集_建築士先生_生の会話テスト.md`（25問）・`Instagram宣伝文_20270114イベント.md`・`Instagram告知画像_20270114イベント_案1.jpg` 保存、同 `現在地.md` / `ログ.md` 更新。
