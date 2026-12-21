@@ -5,6 +5,10 @@
 
 ## 現在の引継ぎ
 
+- **【2026-12-21 11:46 記録】Instagram内観差し替えプッシュ（ガラスなし・半透明人物シルエット＆リアル犬入り）＆ パーススキルルール追加**：
+  - **読んだ・実施した作業**：阿部さん指示により、`instagram/20261221_kominka-pet-salon_01.jpg`（外観）はシルエットなしのまま維持し、`02.jpg`（内観）のみ「透明ガラスなし・半透明人物シルエット＆リアル犬入り」へ差し替え（`1080×1350px`）＆メモ整合修正のうえ `D:\AI_workspace_muse.git` へプッシュ。あわせて `perspective-pipeline-master` へ「ちとせメタバースデザインの内観パースには半透明の人物シルエットを入れる」標準ルール＆テンプレートを追加し、`sync_skills.py` で同期。
+  - **変更ファイル**：`instagram/20261221_kominka-pet-salon_02.jpg`、`instagram/20261221_kominka-pet-salon.md`、`perspective-pipeline-master/SKILL.md`、`perspective-pipeline-master/templates/interior_chitose_silhouette.md`、`HANDOFF.md`。
+
 - **【2026-12-21 11:34 記録】Instagram投稿素材作成（古民家ペットサロン外観・内観＋家紋ロゴのれん）＆ むぎ引き渡し完了**：
   - **読んだ・実施した作業**：`instagram/README.md` に従い、古民家ペットサロンのカルーセル投稿2枚（`1080×1350px` 4:5）と投稿メモを作成・配置し、`D:\AI_workspace_muse.git` へプッシュ完了。
   - **作成・変更ファイル**：
