@@ -18,6 +18,7 @@
 
 開始時はAGENTS.md第10-1節のHANDOFF点検を実行し、終了時は同節の追記・保守・終了確認を行う。過去履歴は必要時のみ読む。
 なお、阿部さんから「今日の仕事開始」「朝ルーチン」等の指示があった場合は、📋 聖徳太子が `D:\AI_workspace\.agents\skills\03_基盤・夜間自動化・ツール\morning-secretary-organizer\SKILL.md` を起動して朝ルーチンを実行する。
+また、実作業・複数案件・調査・作図などの依頼を受けた際は、📋 聖徳太子が [`task-relay-runner/SKILL.md`](file:///D:/AI_workspace/.agents/skills/03_基盤・夜間自動化・ツール/task-relay-runner/SKILL.md)（モードB）を起動し、親スレッドで実作業を抱え込まず、キャラクター別の専属サブエージェント（`invoke_subagent`）へ振り分けて `conversation://` リンク付き担当稼働表を提示すること。
 
 ---
 
