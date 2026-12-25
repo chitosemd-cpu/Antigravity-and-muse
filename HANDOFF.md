@@ -5,6 +5,26 @@
 
 ## 現在の引継ぎ
 
+- **【2026-12-25 02:53 作業終了記録】間取りレスキュー実物版＆Canva連携（真ん中のみMP4＋37.5秒脚本）・Instagram Graph API＋R2疎通・倉敷支部イラスト版チラシ・安城カジカワ `dec_112`・TMS修正データ解凍中**：
+  - **間取りレスキュー動画・Canva連携（`REQ-20261224-001` 拡張完了）**：
+    - Instagram（`CvOsYQDy8ew`）元画像＋阿部さんGemini清書（`gemini_clean_before.jpg` / `gemini_clean_after.jpg`）から実物版9:16動画 [`試作_間取りレスキュー_実物版_9x16_36s.mp4`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/試作_間取りレスキュー_実物版_9x16_36s.mp4)（4,244,268 B）およびCanva枠合成版 [`試作_間取りレスキュー_Canva枠合成_9x16_36s.mp4`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/試作_間取りレスキュー_Canva枠合成_9x16_36s.mp4)（4,221,450 B）を生成・目視確認完了。
+    - さらに「上下文字はCanvaテンプレ・中央アニメだけPython出力（AIトークン消費ゼロ）」方針へ発展させ、`render_madori_rescue.py` に `stage_only` 機能を追加、HP配色（`homepage_design_concept.md` の赤・青 `#2E6BE6`）を反映した [`試作_間取りレスキュー_真ん中のみ_Canva貼付用_36s.mp4`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/試作_間取りレスキュー_真ん中のみ_Canva貼付用_36s.mp4)（1080×1164 / 36.0秒 / 3.98 MB）を生成＆プレビュー目視確認完了。
+    - 阿部さん選定のCanvaテンプレ2本（冒頭1.5秒上下分割 `https://canva.link/z2hdnvbokal0fgs` ＋ 本編36秒白背景 `https://canva.link/9zuudhm80pifycb`）と37.5秒脚本・配色・手順を [`間取りレスキュー_Canva量産まとめシート.md`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/間取りレスキュー_Canva量産まとめシート.md) へ1本化。さらに **2026-12-25 13:50 にブラウザ経由でCanva動画下書き（`DAHeqa4g2dk`・全2ページ/37秒）の作成・自動保存を完了**（1ページ目1.5秒上下BA＋見出し修正、2ページ目36.0秒 `DAHeqQ6rQwc` へ `madori_center_36s.mp4` 配置・文言更新／タイトル変更・BGM・MP4書き出しは未実施）。
+  - **星野アーキテクト（年賀状 `DAHeVLuzV9E` 進捗）**：
+    - Canva `星野アーキテクト_年賀状_宛名面（テスト版）`（`DAHeVLuzV9E`）を修正して**星野さんへ送付済み**。印刷は星野さん側で実施予定、修正指示待ち（[`星野アーキテクト/現在地.md`](file:///D:/AI_workspace/projects/01_建築・現場受託/星野アーキテクト/現在地.md) 更新済み）。
+  - **Instagram Graph API ＋ Cloudflare R2 実機セットアップ（自動投稿基盤・疎通確認済み）**：
+    - R2バケット `chitose-ig-staging`（7日自動削除・トークン `ig-staging-bot`）、Metaアプリ `chitose-autopost-test`（`1640858470680354`）、テスター `@doiyukiko`（`17841401222614671`）承認＆トークン取得を完了し、gitignored `.env`（[`scripts/.env`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/scripts/.env)）へ保存。
+    - `ig_publish_skeleton.py` を `https://graph.facebook.com/v21.0` 対応へ修正し、R2実アップロード（`206 Partial Content`）および `graph.facebook.com/v21.0/17841401222614671` GET（`{"id":"17841401222614671","username":"doiyukiko"}`）の疎通確認まで完了（実投稿 `media_publish` は未実行）。
+  - **倉敷支部会館（イラスト版チラシ保存）**：
+    - 利用イメージ水彩イラスト7点を [`利用イメージイラスト_20261225`](file:///D:/AI_workspace/projects/01_建築・現場受託/支部会館/成果物/利用イメージイラスト_20261225) へ保存し、最終版 [`倉敷支部会館_1Fレンタルスペース_ご利用案内チラシ_イラスト版_20261225.pdf`](file:///D:/AI_workspace/projects/01_建築・現場受託/支部会館/成果物/倉敷支部会館_1Fレンタルスペース_ご利用案内チラシ_イラスト版_20261225.pdf)（1,055,973 B / SHA-256一致）を保存完了。
+  - **安城カジカワ（`p2600056`）タスク登録**：
+    - 出路さん要望（前田さん現地採寸後にシンク〜GT間のTOラップ選定＆高さ方向検討図面やり直し＋阿部さんのダブルトラップ/納まり懸念メモ）を `dec_112` として登録し、[`愛知県安城市_カジカワ_p2600056/現在地.md`](file:///D:/AI_workspace/projects/01_建築・現場受託/お店の工務店/愛知県安城市_カジカワ_p2600056/現在地.md) へ記録。
+  - **TMS（オルソ村）12/24修正データ（全10ワールド解凍・退避・差し替え完了）**：
+    - 承認済み `.part` 1件（`解像度調整1224.zip.part` 約 23.03 GiB）のみ削除後、`解像度調整1224.zip`（321,989ファイル / 51.42 GiB / エラー0件）を解凍し、`VKT_GYM_1224` を含む全10ワールドで `Assets/Packages/Library/2022.3.60f1` 構成を確認。
+    - 旧正本10ワールドを [`_archive/TMS_旧ワールド退避_20261225`](file:///D:/AI_workspace/_archive/TMS_旧ワールド退避_20261225) へ退避し、新正本10ワールドを `02_ワールド情報\Unityデータ\VketCoud_Unityデータ\` へ差し替え完了（[`メタバース_オルソ村保守/現在地.md`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/メタバース_オルソ村保守/現在地.md) 更新済み）。
+    - **残容量と未実施**：差し替え後のDドライブ残容量は **`12.29 GiB`**（`13.20 GB`）のため、作業用 `D:\AI_workspace\vket_projects\` の追加複製は未実施（既存維持）。更新時は阿部さん承認の上で旧ZIPまたは旧作業コピー削除で容量確保＋`Assets/` 内 `+` 付きパス168件のペア・リネームが必要（12/28予定の「手技療法」待ち）。
+  - **次の行動・未確認**：①Dドライブ空き容量確保・`vket_projects\` 更新可否確認、②Canva 2デザインの手元統合・仕上げ、③`D:\AI_workspace_muse.git` への `git push`（阿部さん承認待ち）、④Square/GMO名義確定・GASトリガー設定。
+
 - **【2026-12-24 22:22 作業終了記録】夜間バッチ修復・`00_INBOX`整理・倉敷支部会館（WP重複ゼロ原稿/Canva簡易チラシ/GMO口座方針）・むぎ依頼 `REQ-20261224-001 / 002`**：
   - **夜間・朝バッチ修復（`24h_inventory_latest.json` 更新停止解消）**：
     - 2026-09-17改修時の欠落が原因と特定。原本を `_archive/scripts_backup_20261223/` へ退避の上、[`night_survey_agent.mjs`](file:///D:/AI_workspace/tools/night_survey_agent.mjs)（4大ドメイン35案件走査＋`24h_inventory_latest.json` 生成復活）と [`morning_organizer.mjs`](file:///D:/AI_workspace/tools/morning_organizer.mjs)（`fullPath` リンク修正＋26h鮮度ガード＋旧パス除去）を改修し、実機テストで [`24h_inventory_latest.json`](file:///D:/AI_workspace/_index/24h_inventory_latest.json)（168件 / TODO 67件）および [`朝の秘書レポート_20261223.md`](file:///D:/AI_workspace/_index/朝の秘書レポート_20261223.md) の最新化を確認。
