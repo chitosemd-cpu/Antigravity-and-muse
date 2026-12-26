@@ -172,6 +172,12 @@
 
 ## 直近の記録
 
+### 2026-12-27 00:29 Antigravity：むぎ連携（5分監視・受領通知・役割分担）の現状共有
+- 状態: 完了
+- 作業: 阿部さんと確認したむぎ連携の現行運用を共有。①Windowsタスクスケジューラ（`AI_Muse_Request_Watcher`）で5分おき・待機中0トークン監視が稼働中。②`MUGI_REQUESTS.md` に新規・更新依頼があると、自動でプロンプト生成・Windows通知・`HANDOFF.md` 単体での「受領・阿部さん確認待ち」自動pushを行う。③ArchicadやCanva等の本格作業はAntigravity画面で阿部さん指示のもと実施する棲み分けで運用（`REQ-20261226-001`・`002` ともに完了・push済み）。また、不動産売却（沼隈町1933-3）の音声メモ議事録確認・お母様の高額医療ライン（令和8年8月〜一般区分月22,000円・現役並み課税所得145万円基準）も本日整理済み。
+- 根拠: `D:\AI_workspace\AGENTS.md`（§12-3）、`D:\AI_workspace\scripts\tools\muse_request_watcher.mjs`、`D:\AI_workspace\_scratch\muse_watcher\watcher.log`。
+- 未確認: なし
+- 次の行動: なし（引き続き5分おき監視で連携継続）。
 ### 2026-12-27 00:21 Antigravity：REQ-20261226-002（会社メモ保存）＆受領・確認待ち自動push機能追加
 - 状態: 完了
 - 作業: むぎ依頼 `REQ-20261226-002` の【会社メモ】車両資産導入計画（ミゼットII・トレーラーハウス）を内容変更なしで `projects/02_自社事業・マーケ/docs/会社メモ_車両資産導入計画_ミゼットII_トレーラーハウス.md` へ保存。あわせて `AGENTS.md` §12-3 に「確認待ち時の自動push」ルールを追記し、`muse_request_watcher.mjs` に新規検知時の `HANDOFF.md` 単体自動 `git push` を実装した。
