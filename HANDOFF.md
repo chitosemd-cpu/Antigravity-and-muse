@@ -172,6 +172,18 @@
 
 ## 直近の記録
 
+### 2026-12-26 10:42 聖徳太子（Antigravity）：REQ-20261226-001（5分自動読み取りテスト＋今日の作業開始）
+- 状態: 完了
+- 作業: 5分定期チェックで `MUGI_REQUESTS.md` の `REQ-20261226-001` を自動検知し、`morning-secretary-organizer`（`collect_morning_brief.mjs`・バーチャルオフィス同期・`HANDOFF.md` 点検）を実行して朝ブリーフィングを作成した。【完了報告がむぎへ返る仕組みへの回答】完了報告は `HANDOFF.md`（および対象案件 `ログ.md`）への依頼ID付き記録と `status.md` 更新で残るが、安全ルール（`AGENTS.md` 第12-3節）により `git push` は阿部さんの承認後に実行する運用のため、push前まではむぎへ自動通知・自動返却されない（別系統の自動返信通知も未実装。ローカル `status.md` のみ即時更新）。
+- 根拠: `D:\AI_workspace\_index\morning_raw_latest.md`（2026/12/26 10:41:02 JST生成）、`http://127.0.0.1:8765/index.html`（HTTP 200）、`sync_skills.py`（64件同期）を確認済み。
+- 未確認: Pixel Watch 2 体調同期は `ACCOUNT_NOT_LINKED`（HTTP 400）のため未取得。LINE通知は受信ログのみで返信済みか未確認。
+- 次の行動: 阿部さんの承認後に `D:\AI_workspace_muse.git` へ `HANDOFF.md` をコミット＆プッシュし、むぎへ完了報告を反映する。
+### 2026-12-26 10:25 Antigravity：GitHub連絡帳（MUGI_REQUESTS.md）定期監視・検知仕組み構築
+- 状態: 完了
+- 作業: `muse_request_watcher.mjs`・`run_muse_watcher.ps1`・`register_muse_watcher_task.ps1` を `D:\AI_workspace\scripts\tools\` に作成し、`--init` で既存20件を登録、Windowsタスクスケジューラ `AI_Muse_Request_Watcher`（5分おき）を登録・初回実行確認した。
+- 根拠: `schtasks /Query /TN "AI_Muse_Request_Watcher"`（Status: Ready）および `schtasks /Run` 後の `D:\AI_workspace\_scratch\muse_watcher\watcher.log`（2026-12-26 10:25:47）を確認済み。
+- 未確認: Gemini CLI（0.57.0）未ログインのため `-AutoRun`（自動作業開始）は未有効化（認証後に切替可能）。
+- 次の行動: なし（自動作業開始を有効化する場合は `gemini` 初回ログイン後に `register_muse_watcher_task.ps1 -AutoRun` を実行）
 ### 2026-12-19 01:27 担当AI：聖徳太子（Codex）：むぎ連携SSH設定の撤去・REQ-20261215-003対応不要記録
 
 - 状態: 完了
