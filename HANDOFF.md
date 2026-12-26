@@ -172,6 +172,12 @@
 
 ## 直近の記録
 
+### 2026-12-26 11:09 Antigravity：むぎ連絡用記録（HANDOFF.md等）の自動push例外ルール適用＆本日ブリーフィング共有
+- 状態: 完了
+- 作業: 阿部さん承認のもと `AGENTS.md` §12-3 へ「むぎへの返信用記録（`HANDOFF.md`・対象案件 `ログ.md` のみ）の `D:\AI_workspace_muse.git` への `git push` 自動実行例外」を追記し、`muse_request_watcher.mjs` も同ルールへ更新。あわせて本日 12/26 朝ブリーフィング要約（LINE：カジカワ工程表再共有依頼・【設計】神谷様連絡・☆の軍曹年賀状調整・鮨匠刻調理師免許写真依頼、Slack：床下配管済み/出路様浅型トラップ検討、予定/Tasks：0件、倉敷：霧雨 5.8℃/-0.1℃）を共有。
+- 根拠: `D:\AI_workspace\AGENTS.md`（§12-3）、`D:\AI_workspace\_index\morning_raw_latest.md`（2026/12/26 10:41:02 JST）。
+- 未確認: LINE通知は受信ログのみのため既読・返信状況は未確認。Pixel Watch 2 同期は `ACCOUNT_NOT_LINKED` のため未取得。
+- 次の行動: なし（以降はむぎへの完了報告・ブリーフィング記録を `HANDOFF.md` 経由で自動push）。
 ### 2026-12-26 10:42 聖徳太子（Antigravity）：REQ-20261226-001（5分自動読み取りテスト＋今日の作業開始）
 - 状態: 完了
 - 作業: 5分定期チェックで `MUGI_REQUESTS.md` の `REQ-20261226-001` を自動検知し、`morning-secretary-organizer`（`collect_morning_brief.mjs`・バーチャルオフィス同期・`HANDOFF.md` 点検）を実行して朝ブリーフィングを作成した。【完了報告がむぎへ返る仕組みへの回答】完了報告は `HANDOFF.md`（および対象案件 `ログ.md`）への依頼ID付き記録と `status.md` 更新で残るが、安全ルール（`AGENTS.md` 第12-3節）により `git push` は阿部さんの承認後に実行する運用のため、push前まではむぎへ自動通知・自動返却されない（別系統の自動返信通知も未実装。ローカル `status.md` のみ即時更新）。
