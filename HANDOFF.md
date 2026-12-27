@@ -172,6 +172,12 @@
 
 ## 直近の記録
 
+### 2026-12-27 14:18 Antigravity（聖徳太子）：高品質Blenderパース共通エンジン化＆スキル反映・同期完了
+- 状態: 完了
+- 作業: 阿部さんのご指示により、今回作成した高品質Blenderパース生成（`render_high_quality_3d.py`）の再利用・トークン節約手順（AIは座標JSON作成のみ行い、描画エンジンを再利用＋必要時のみ `fal.ai`/別Geminiへプロンプト出力）を `madori-rescue-3dcg-pipeline/SKILL.md` へ組み込み、`trust-building-workflow-carousel/SKILL.md` のStep 2素材を高品質鳥瞰＆LDK内観パースへ更新・スキル同期完了。
+- 根拠: `madori-rescue-3dcg-pipeline/SKILL.md`、`trust-building-workflow-carousel/SKILL.md`、`python D:\AI_workspace\.agents\office\sync_skills.py`（68スキル）。
+- 未確認: なし
+- 次の行動: なし
 ### 2026-12-27 14:08 Antigravity（聖徳太子）：Blender高品質パース3枚完成＆Archicad v2整合検証完了（低コストモデル引継完了）
 - 状態: 完了
 - 作業: `Gemini Carbon (High)` が作成した `render_high_quality_3d.py`（82KB）を低コストモデル（`Gemini Hydrogen Medium`）へ切り替えて実行・目視検品し、以下3枚を完成・共有フォルダ（`instagram/20261227_確認用_Blender鳥瞰3DCG/`）へ格納しました。
