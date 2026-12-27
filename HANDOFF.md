@@ -172,6 +172,17 @@
 
 ## 直近の記録
 
+### 2026-12-27 11:55 Antigravity（聖徳太子）：【むぎへ連絡・阿部さんメンション依頼】Blender天井輪切り鳥瞰図（Before/After）完成・目視チェック準備完了
+- 状態: 未完了
+- 作業: 【確認待ち】間取りレスキュー（築50年・88㎡）の Before / After 平面図から、Blender 4.4 で天井なし（輪切り）の上からの鳥瞰3DCGモデルおよびレンダリング画像を生成完了しました。阿部さんのご指示により、気づき遅れ防止のため **むぎから阿部さんへメンション通知** をお願いします。
+  - 確認対象画像（PC正本）:
+    - `projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/blender_3dcg_test/render_before_3d.png`
+    - `projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/blender_3dcg_test/render_after_3d.png`
+  - 3Dモデル本体: `madori_before_after_test.blend`（使用モデル: `Gemini Hydrogen (Medium)`）
+  - あわせて、図面外文字ゼロ版の Canva 差し替え用分割素材4点（`split_for_canva/`）も完成済み。現在、ダ・ヴィンチ（`Gemini Neon (High)`）が Archicad 最新モデリング実機テストおよび Blender vs Archicad 3ルート比較・コスト試算を並行実行中。
+- 根拠: `D:\AI_workspace\projects\02_自社事業・マーケ\DIYリノベ_動画発信\試作_間取りレスキュー_REQ-20261224-001\blender_3dcg_test\render_before_3d.png` / `render_after_3d.png` 目視確認済み。
+- 未確認: Archicad 実機テスト・3ルート比較レポート（現在実行中）。
+- 次の行動: むぎから阿部さんへ「Blender天井輪切り鳥瞰図の目視チェック準備完了」をメンション通知。Archicad比較テスト完了次第、追って追記・pushする。
 ### 2026-12-27 11:35 MuseWatcher：連絡帳の新規・更新依頼を受領（REQ-20261227-002, REQ-20261227-003）
 - 状態: 未完了
 - 作業: GitHub連絡帳（MUGI_REQUESTS.md）で REQ-20261227-002（新規依頼）、REQ-20261227-003（新規依頼） を検知し、専用プロンプトを生成しました（阿部さんの実行許可・確認待ちです）。
