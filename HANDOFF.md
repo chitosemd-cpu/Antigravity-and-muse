@@ -172,6 +172,16 @@
 
 ## 直近の記録
 
+### 2026-12-27 13:57 Antigravity（聖徳太子）：新スキル3本一括作成・同期完了（全67件）＆ `Gemini Carbon (High)` 2本並列実行中
+- 状態: 完了
+- 作業: 阿部さんから修正版Blender鳥瞰図へのOKとスキル化指示を受領し、本日確立した全ワークフローを重複ゼロの3本の新スキルとして作成・同期完了しました。
+  1. `madori-rescue-3dcg-pipeline`（葛飾北斎）：図面外文字ゼロのバラバラ4ファイル動画素材（Canva `DAHev_D2gYA`）＋ Blender 4.4 天井輪切り鳥瞰3DCG（`0.91m`モジュール・柱型・柱間全面建具・中央柱型＋4枚建て掃き出し窓×2・2F隣窓1枚引き違い統合・壁干渉デバッグ・平面図セット確認・「二級建築士」表記なし）。
+  2. `blender-to-archicad-route-b`（ダ・ヴィンチ）：SNS＝Blender単独／初期提案＝ルートB（Blender先行10秒デバッグ→共通JSONからArchicad Tapir v2一撃ネイティブBIM化）／実施設計＝Archicad Solo 28、原本PLN複製＆復元ダイアログ安全保全、電気設備図W数全件集計（承認図一次情報優先・確定/未確認分離）。
+  3. `trust-building-workflow-carousel`（諸葛亮孔明）：第2弾「仕事の流れ」カルーセル6枚構成、軍配KPI宣言、1投稿1話題・次回予告不要、「二級建築士」表記なし、お子様写り込みなし現場写真選抜、受託図面公開許諾＆個人情報マスク必須。
+  - ※並行して **`Gemini Carbon (High)`** にて①Blender高品質鳥瞰＆LDK内観パース3枚レンダリング＋`archicad_generate_madori_v2.py` 再検証、②倉敷市空き家パンフレット（`DAHdB2iz8u4`）8Pコピペ用文章ブラッシュアップ案を作成中。
+- 根拠: `python D:\AI_workspace\.agents\office\sync_skills.py` → `{"total": 67, "new_count": 3, "up_count": 0, "inferred_count": 0}`。
+- 未確認: 並列実行中の `Gemini Carbon (High)` 2本の完了待ち（完了次第追って追記・push）。
+- 次の行動: 並列2本の完了報告を受領後、高品質パース3枚と結果をむぎへ追記・push。
 ### 2026-12-27 12:46 Antigravity（聖徳太子・孔明・Blender修正担当）：`REQ-20261227-002〜007` 対応完了・Blender修正版画像更新・自動実行相談回答
 - 状態: 未完了
 - 作業: むぎ依頼 `REQ-20261227-002〜007` を一括対応しました（ストップ・未回答項目は未実行）。
