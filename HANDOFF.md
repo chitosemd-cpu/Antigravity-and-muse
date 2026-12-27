@@ -172,6 +172,12 @@
 
 ## 直近の記録
 
+### 2026-12-27 14:42 Antigravity（聖徳太子）：`komuten-proposal-creator` へ印刷入稿前4点校正チェック追記・同期完了
+- 状態: 完了
+- 作業: 阿部さんのご指示により、`komuten-proposal-creator/SKILL.md` の末尾（§6）へ「印刷入稿・パンフレット校正の4点チェック（もくじページズレ検知、公用文表記・誤記統一、印刷サイズ・塗り足し・ノド逃げ、QR・連絡先全箇所管理表）」を追記し、スキル同期完了。
+- 根拠: `D:\AI_workspace\.agents\skills\01_建築・現場受託\komuten-proposal-creator\SKILL.md`、`python D:\AI_workspace\.agents\office\sync_skills.py`。
+- 未確認: なし
+- 次の行動: なし
 ### 2026-12-27 14:18 Antigravity（聖徳太子）：高品質Blenderパース共通エンジン化＆スキル反映・同期完了
 - 状態: 完了
 - 作業: 阿部さんのご指示により、今回作成した高品質Blenderパース生成（`render_high_quality_3d.py`）の再利用・トークン節約手順（AIは座標JSON作成のみ行い、描画エンジンを再利用＋必要時のみ `fal.ai`/別Geminiへプロンプト出力）を `madori-rescue-3dcg-pipeline/SKILL.md` へ組み込み、`trust-building-workflow-carousel/SKILL.md` のStep 2素材を高品質鳥瞰＆LDK内観パースへ更新・スキル同期完了。
