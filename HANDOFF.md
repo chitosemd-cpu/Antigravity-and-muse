@@ -172,6 +172,12 @@
 
 ## 直近の記録
 
+### 2026-12-28 17:13 Antigravity（聖徳太子・平賀源内・紫式部・豊臣秀吉）：`REQ-20261227-008` 自動実行実装・`REQ-20261227-009〜012` 家電/買い物登録・支部会館AI講座(1/14)準備完了
+- 状態: 未完了
+- 作業: ①`REQ-20261227-008`（平賀源内）：0トークン安全分類器 `muse_request_classifier.mjs`・疎結合実行ワーカー `muse_auto_executor.mjs` を新設し、`muse_request_watcher.mjs`・`run_muse_watcher.ps1`・`register_muse_watcher_task.ps1` を更新（構文・全35件分類・ドライラン・9パターンテスト合格）。②`REQ-20261227-009〜012`（豊臣秀吉）：`appliances.json` へ `Emotn H1`・`Google Nest Mini 第2世代`（計10,780円税込）を登録（JSON構文合格）し、`次回買い物リスト.md` へ3点（福山西新涯店訂正・別店舗注記含む）を保存。③支部会館AI講座 `dec_024`（紫式部）：Googleカレンダー「支部会館予約状況」・Gmail検索にて1F夜間枠の未予約（空き状態）を確定確認し、`案内チラシテキスト案_20270114イベント.md`・`申込フォーム設計案_20270114イベント.md`・`進行管理_予約確保・告知準備アクションリスト_20270114.md` を作成、`現在地.md`・`ログ.md` を更新。
+- 根拠: `node --check` 3件、`Parser::ParseFile` 2件、`--classify-all`、`--dry-run`、アサーション9件合格、`python -m json.tool` exit code 0、`gcalendar readonly events`、Gmail検索。
+- 未確認: ①`gemini` CLI (`0.57.0`) 未認証（`oauth_creds.json` 未生成）のため実E2E実行・`-AutoRun` 有効化は未実施、②多機能はしご店名「リースショップ スマートシェル」（音声入力表記）、③支部会館1F予約方法・交流会配分・講座のみ枠・定員・東本さん調整の確定。
+- 次の行動: ①阿部さんがPC上で `gemini` 初回ログイン後、`register_muse_watcher_task.ps1 -AutoRun` を実行、②支部会館1F予約方法等の確認事項5点への回答後に予約・調整へ進む。
 ### 2026-12-28 17:10 MuseWatcher：連絡帳の新規・更新依頼を受領（REQ-20261228-001）
 - 状態: 未完了
 - 作業: GitHub連絡帳（MUGI_REQUESTS.md）で REQ-20261228-001（新規依頼） を検知しました。内訳: REQ-20261228-001: 分類=朝ルーチン（手動確認モードのため阿部さんの合図待ち）
