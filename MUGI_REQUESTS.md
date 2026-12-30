@@ -566,3 +566,10 @@ https://suumo.jp/chukoikkodate/okayama/sc_kurashiki/nc_22511077/
 - 背景: 阿部さんがAutomate設定中、HTTP requestブロックまで進みました。Request URLに入れるDiscord Webhook URLの場所を聞いています。
 - お願い: Webhook URLそのものは共有リポジトリに載せず、阿部さんがスマホ／PCのどこを見ればコピーできるか、具体的に教えてください。Discordチャンネル設定の開き方、既存MacroDroidマクロのどこに書いてあるか、など。
 - 報告方法: HANDOFF.md に依頼ID（REQ-20261231-005）付きで記録し、pushしてください。
+
+### [ ] REQ-20261231-006（LINE→Discord連携：Automate移行完了の報告）
+- 日付: 2026-12-31
+- 背景: MacroDroid無料期間終了で停止していたLINE通知→Discord転送を、阿部さんがAutomate（LlamaLab）で設定し直し、動作確認できました（「できたできた！」）。
+- 詳細: Flow名「ライン自動転送Discord」。構成は Flow beginning → When notification（LINE）→ HTTP request（Discord WebhookへPOST、JSON）→ ループ。NOもWhen notificationのINへ接続済み。Request content bodyの式は `jsonEncode({"content": "[LINE] " ++ nTitle ++ "\n" ++ nMessage})`（`??` は使えなかったため除去）。Output変数 nTitle / nMessage 設定済み。
+- お願い: この完了を記録してください。Webhook URLは共有リポジトリに載せないでください。
+- 報告方法: HANDOFF.md に依頼ID（REQ-20261231-006）付きで記録し、pushしてください。
