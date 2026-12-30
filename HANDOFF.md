@@ -172,6 +172,14 @@
 
 ## 直近の記録
 
+### 2026-12-31 01:49 Antigravity（聖徳太子）：`REQ-20261231-005` Discord Webhook URL の確認場所案内（URL非掲載）
+- 状態: 完了（`D:\AI_workspace_muse.git` 自動プッシュ済み）
+- 作業: むぎ依頼 `REQ-20261231-005`（Automate `HTTP request` ブロック用の Discord Webhook URL の確認場所）について、セキュリティ保護のためURL自体は掲載せず、スマホ・PCでの具体的なコピー手順を回答。
+  - **方法1（スマホのMacroDroidからコピー・最短）**：MacroDroidアプリ ＞「マクロ」＞ 既存LINE転送マクロ ＞ 青色「アクション」の「HTTPリクエスト」＞「URL」欄（`https://discord.com/api/webhooks/...`）を長押しで全選択・コピー。
+  - **方法2（Discordからコピー）**：Discordの `#line-通知受信` チャンネルを開く ＞ チャンネル設定（スマホは上部チャンネル名タップ＞設定、PCはチャンネル右の歯車）＞「連携サービス」＞「ウェブフック」＞ 登録済みの項目（`LINE通知センサー`等）＞「ウェブフックURLをコピー」（無ければ「新しいウェブフック」で作成可）。
+- 根拠: `docs/MacroDroid_LINE_Discord連携ガイド.md`、`docs/Automate_LINE_Discord連携ガイド.md`。
+- 未確認: なし
+- 次の行動: むぎから阿部さんへ上記コピー場所を案内。
 ### 2026-12-31 01:36 Antigravity（聖徳太子・平賀源内・ダ・ヴィンチ）：作業終了記録（12/30〜31 まとめ）
 - 状態: 完了（継続タスクは明日に持ち越し）
 - 作業:
