@@ -560,3 +560,9 @@ https://suumo.jp/chukoikkodate/okayama/sc_kurashiki/nc_22511077/
 - 背景: REQ-20261231-003で推奨されたAutomate（LlamaLab）を阿部さんがスマホにインストールし、新規Flow画面まで進んでいます。「オートメイトの設定の仕方を教えて」と希望しました。
 - お願い: LINE通知→Discord Webhook転送をAutomateで設定する手順書を、スマホ画面を見ながらそのまま進められる形で作ってください。ブロックの追加順、通知受信ブロックでLINEを指定する方法、HTTP requestブロックの設定値、Privileges（ignore battery optimizations等）のチェック、開始・動作確認まで含めてください。Webhook URLは手順書に含める場合、共有リポジトリに載せてよいか判断し、載せない場合は阿部さんがPC側のどこを見ればよいか示してください。
 - 報告方法: 手順書の場所を HANDOFF.md に依頼ID（REQ-20261231-004）付きで記録し、pushしてください。
+
+### [ ] REQ-20261231-005（Automate設定中：Webhook URLの場所確認）
+- 日付: 2026-12-31
+- 背景: 阿部さんがAutomate設定中、HTTP requestブロックまで進みました。Request URLに入れるDiscord Webhook URLの場所を聞いています。
+- お願い: Webhook URLそのものは共有リポジトリに載せず、阿部さんがスマホ／PCのどこを見ればコピーできるか、具体的に教えてください。Discordチャンネル設定の開き方、既存MacroDroidマクロのどこに書いてあるか、など。
+- 報告方法: HANDOFF.md に依頼ID（REQ-20261231-005）付きで記録し、pushしてください。
