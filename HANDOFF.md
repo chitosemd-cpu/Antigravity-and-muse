@@ -172,6 +172,11 @@
 
 ## 直近の記録
 
+### 2026-12-31 01:35 Antigravity（聖徳太子）：`gemini` CLI 認証テスト結果（`IneligibleTierError`・Antigravity移行案内により `-AutoRun` 見送り）
+- 状態: 確認完了（`-AutoRun` は安全のため未有効化）
+- 作業: 阿部さんにて `gemini` CLI の OAuth 認証を実施し `C:\Users\inaka\.gemini\oauth_creds.json`（1,865 B）が生成されたが、実機テスト `gemini -p "Reply only OK"` にて `IneligibleTierError: This client is no longer supported for Gemini Code Assist for individuals. To continue using Gemini, please migrate to the Antigravity suite of products` が発生。
+- 根拠: `gemini -p "Reply only OK"` 実行エラー出力（`UNSUPPORTED_CLIENT` / `free-tier`）。
+- 次の行動: `-AutoRun` は OFF のまま維持し、次回 `muse_auto_executor.mjs` を「`gemini` CLI 呼び出し」から「Antigravity のローカル `conversations` API で直接会話を起動する方式」へ切り替えるか検討する。
 ### 2026-12-31 01:33 Antigravity（聖徳太子・ダ・ヴィンチ）：Archicad `archicad_madori_test.pln` Tapir 1.7.1 修正＆186要素実機生成（90点評価・ToDo登録）
 - 状態: 完了（次回：寸法入り図面での精度チェック予定）
 - 作業:
