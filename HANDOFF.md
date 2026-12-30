@@ -172,6 +172,18 @@
 
 ## 直近の記録
 
+### 2026-12-31 01:36 Antigravity（聖徳太子・平賀源内・ダ・ヴィンチ）：作業終了記録（12/30〜31 まとめ）
+- 状態: 完了（継続タスクは明日に持ち越し）
+- 作業:
+  1. **朝ルーチン ＆ 大樹町LINE対応**：12/30 朝ブリーフィング実施後、`【営業】お店の工務店` LINE へ阿部さん代理メッセージをセット。
+  2. **Discord（MacroDroid × `#line-通知受信`）原因調査 ＆ Automate手順書（`REQ-20261230-002/003`, `REQ-20261231-003/004`）**：MacroDroid 無料期間終了による停止（12/26 21:57以降）を特定し、永久無料代替 `Automate` の設定手順書 [`docs/Automate_LINE_Discord連携ガイド.md`](file:///D:/AI_workspace/docs/Automate_LINE_Discord連携ガイド.md) を作成・むぎ共有済み。
+  3. **むぎ自動返信ルール確定（[`AGENTS.md`](file:///D:/AI_workspace/AGENTS.md) §12）**：むぎへの返答・調査/完了報告（`HANDOFF.md` 等の `D:\AI_workspace_muse.git` への `git push`）は事前承認なしで進める運用へ統一。
+  4. **Blender 4.4 ウォークスルー試作成功（`REQ-20261231-001`）**：EEVEE Next で 9:16 縦型試作MP4 [`試作_ウォークスルー_Blender_9x16_5s.mp4`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/blender_3dcg_test/試作_ウォークスルー_Blender_9x16_5s.mp4)（5秒・費用0円）を生成・承認済み。
+  5. **Archicad `archicad_madori_test.pln` 186要素実機生成（90点評価・`dec_116`）**：[`archicad_generate_madori_v2.py`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/blender_3dcg_test/archicad_generate_madori_v2.py) を Tapir `1.7.1` 準拠へ修正し、`9.346秒` で186要素を生成。次回「寸法入り図面での精度再検証」を ToDo（`dec_116`）登録済み。
+  6. **その他調査・保管**：倉敷市有城・平屋5DK（180万円）を「未購入・調査前」として [`物件検討_倉敷市有城_平屋5DK_180万円_20261230.md`](file:///D:/AI_workspace/projects/03_不動産・地域開発/不動産/物件検討_倉敷市有城_平屋5DK_180万円_20261230.md) へ保管（`REQ-20261230-004`）。`REEKON BOLDR` ＆ `Bosch GLM 50-27 CG` / `HOTO LASER PRO` を調査（`REQ-20261231-002`）。
+  7. **`gemini` CLI 認証テスト**：個人向け OAuth 終了（`IneligibleTierError`）を確認し `-AutoRun` は見送り。
+- 根拠: 各成果物ファイル・実行ログ・`git push` コミット履歴。
+- 次の行動: ①`muse_auto_executor.mjs` を Antigravity `conversations` API 起動方式へ切り替える検討、②スマホ実機で `Automate` 設定テスト、③寸法入り図面での Archicad 再検証（`dec_116`）。
 ### 2026-12-31 01:35 Antigravity（聖徳太子）：`gemini` CLI 認証テスト結果（`IneligibleTierError`・Antigravity移行案内により `-AutoRun` 見送り）
 - 状態: 確認完了（`-AutoRun` は安全のため未有効化）
 - 作業: 阿部さんにて `gemini` CLI の OAuth 認証を実施し `C:\Users\inaka\.gemini\oauth_creds.json`（1,865 B）が生成されたが、実機テスト `gemini -p "Reply only OK"` にて `IneligibleTierError: This client is no longer supported for Gemini Code Assist for individuals. To continue using Gemini, please migrate to the Antigravity suite of products` が発生。
