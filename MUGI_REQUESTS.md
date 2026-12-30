@@ -539,3 +539,12 @@ https://suumo.jp/chukoikkodate/okayama/sc_kurashiki/nc_22511077/
   - あわせてOPZEN AI（Claude連携のAIレンダリング、https://www.instagram.com/reel/DhfJBfWuJGc/）も気になっていますが、パースの質が主な関心で、今のBlender/Archicadワークフローとの優位性は限定的と整理済みです。
 - お願い: 今のBlender鳥瞰3DCG・間取りレスキュー素材からウォークスルー動画を作る方法を調査してください。Higgsfield.ai等の外部サービスを使う場合は、料金・登録・APIキーが必要かどうかを先に報告し、阿部さんの確認なしに登録・課金・APIキー発行はしないでください。
 - 報告方法: 調査結果を HANDOFF.md に依頼ID（REQ-20261231-001）付きで記録し、pushしてください。
+
+### [ ] REQ-20261231-002（REEKON BOLDR 写真寸法注記の調査）
+- 日付: 2026-12-31
+- 背景: 阿部さんが以下のInstagramリールを見て「これもできるようになりたい。既存の物件を簡単に測れるでしょう」と希望しました。
+  - https://www.instagram.com/reel/DhDf-iUtllG/
+  - 内容: REEKON Tools の BOLDR Photo Annotation。現場写真に線を引いて寸法を書き込む機能（再生92万回）。
+  - 阿部さんは以前から REEKON T1R Range にも関心があり、Bosch GLM50-27CG のAmazonリンクを記録用に受け取っています。購入は未定です。
+- お願い: BOLDRの使い方・料金・対応機種と、既存物件の現地調査で使えるかを調査してください。登録・課金は阿部さんの確認なしにしないでください。
+- 報告方法: 調査結果を HANDOFF.md に依頼ID（REQ-20261231-002）付きで記録し、pushしてください。
