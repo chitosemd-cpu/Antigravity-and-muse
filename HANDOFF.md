@@ -172,6 +172,22 @@
 
 ## 直近の記録
 
+### 2026-12-30 20:15 MuseWatcher：連絡帳の新規・更新依頼を受領（REQ-20261230-003）
+- 状態: 未完了
+- 作業: GitHub連絡帳（MUGI_REQUESTS.md）で REQ-20261230-003（新規依頼） を検知しました。内訳: REQ-20261230-003: 分類=合図待ち（安全ガード対象）（手動確認モードのため阿部さんの合図待ち）
+- 根拠: D:\AI_workspace\_scratch\muse_watcher\state.json
+- 未確認: 阿部さんの確認・承認（または Gemini CLI 認証）待ち項目あり。
+- 次の行動: 合図待ち項目は阿部さんの承認後に着手し、自動実行項目は完了報告を確認する。
+### 2026-12-30 20:12 Antigravity（聖徳太子）：Discord（MacroDroid × `#line-通知受信`）設定状況の調査・むぎ共有記録
+- 状態: 確認待ち（むぎから阿部さんへ案内・スマホ側確認待ち）
+- 作業: 「LINEを受信しているのに朝ブリーフィングで0件になる」件を調査し、むぎ経由で阿部さんが対応できるよう現状を共有記録。
+  - **PC側設定（正常稼働中）**：`config/discord_inbox.json` に `line_inbox_channel_id: "1584358966882861086"`（`#line-通知受信`）、`state_cursor_path: "D:\\AI_workspace\\_index\\discord_line_cursor.json"` が設定済み。`bot_env_path` 指定の `scripts/bot/.env` は不在だが、`collect_morning_brief.mjs` は `scripts/tools/list_discord_channels.js` 内のフォールバックトークンで Discord API を正常に読み取れている。
+  - **停止状況（確定事実）**：`_index/discord_line_cursor.json` の最新受信が `last_message_id: "1586367288083218473"` / `last_timestamp: "2026-12-26T12:57:14.758000+00:00"`（**日本時間 2026-12-26 21:57:14**）で止まっており、それ以降 Discord `#line-通知受信` へ転送が1件も届いていない。
+  - **設計仕様（`docs/MacroDroid_LINE_Discord連携ガイド.md`）**：スマホ（Android）の MacroDroid が LINE 通知をトリガーに Discord `#line-通知受信` の Webhook URL へ POST する構成。
+  - **本日のその他対応**：大樹町の件（`【営業】お店の工務店` LINE）は阿部さん体調不良のため入力欄へメッセージセットまで実施。
+- 根拠: `config/discord_inbox.json`、`scripts/tools/collect_morning_brief.mjs`、`_index/discord_line_cursor.json`、`docs/MacroDroid_LINE_Discord連携ガイド.md`。
+- 未確認: スマホ（Android）側の MacroDroid 設定・バッテリー最適化・通知アクセス権限・システムログ（送信エラー有無）、および Discord 側 Webhook URL の有効性（PC側からは直接参照不可）。
+- 次の行動: むぎから阿部さんへ「スマホ側 MacroDroid の権限・電池最適化・実行ログ・Webhook URL の確認手順」を案内し、阿部さんにて確認・復旧する。
 ### 2026-12-30 20:10 MuseWatcher：連絡帳の新規・更新依頼を受領（REQ-20261230-001, REQ-20261230-002）
 - 状態: 未完了
 - 作業: GitHub連絡帳（MUGI_REQUESTS.md）で REQ-20261230-001（新規依頼）、REQ-20261230-002（新規依頼） を検知しました。内訳: REQ-20261230-001: 分類=合図待ち（安全ガード対象）（手動確認モードのため阿部さんの合図待ち） ／ REQ-20261230-002: 分類=調査（手動確認モードのため阿部さんの合図待ち）
