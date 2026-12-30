@@ -172,6 +172,11 @@
 
 ## 直近の記録
 
+### 2026-12-31 08:47 Antigravity（聖徳太子）：作業終了記録（`REQ-20261231-005` 案内後クローズ）
+- 状態: 完了（作業終了）
+- 作業: `REQ-20261231-005`（Automate 用 Discord Webhook URL の確認場所案内）完了後、最終ログを記録して終了（※`REQ-20261231-006` は未確認・次回確認）。
+- 根拠: `HANDOFF.md`、`status.md`、`D:\AI_workspace_muse.git`。
+- 次の行動: ①`REQ-20261231-006` の確認、②スマホ実機での `Automate` 動作確認、③`muse_auto_executor.mjs` の Antigravity `conversations` API 起動方式検討、④寸法入り図面での Archicad 再検証（`dec_116`）。
 ### 2026-12-31 02:15 MuseWatcher：連絡帳の新規・更新依頼を受領（REQ-20261231-006）
 - 状態: 未完了
 - 作業: GitHub連絡帳（MUGI_REQUESTS.md）で REQ-20261231-006（新規依頼） を検知しました。内訳: REQ-20261231-006: 分類=合図待ち（安全ガード対象）（手動確認モードのため阿部さんの合図待ち）
