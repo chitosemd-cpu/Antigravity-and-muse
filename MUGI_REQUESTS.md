@@ -530,3 +530,12 @@
 https://suumo.jp/chukoikkodate/okayama/sc_kurashiki/nc_22511077/
 
 - 報告方法: 保存場所を HANDOFF.md に依頼ID（REQ-20261230-004）付きで記録し、pushしてください。
+
+### [ ] REQ-20261231-001（ウォークスルー動画の調査・試作検討）
+- 日付: 2026-12-31
+- 背景: 阿部さんが以下のInstagramリールを見て「コレもやりたい」「ウオークスルーしたい」と希望しました。
+  - https://www.instagram.com/reel/Dgzu6z2RDmF/
+  - 内容: ClaudeとHiggsfield.aiで作るリアルなウォークスルー動画（再生18.8万回）
+  - あわせてOPZEN AI（Claude連携のAIレンダリング、https://www.instagram.com/reel/DhfJBfWuJGc/）も気になっていますが、パースの質が主な関心で、今のBlender/Archicadワークフローとの優位性は限定的と整理済みです。
+- お願い: 今のBlender鳥瞰3DCG・間取りレスキュー素材からウォークスルー動画を作る方法を調査してください。Higgsfield.ai等の外部サービスを使う場合は、料金・登録・APIキーが必要かどうかを先に報告し、阿部さんの確認なしに登録・課金・APIキー発行はしないでください。
+- 報告方法: 調査結果を HANDOFF.md に依頼ID（REQ-20261231-001）付きで記録し、pushしてください。
