@@ -172,6 +172,15 @@
 
 ## 直近の記録
 
+### 2026-12-31 01:26 Antigravity（聖徳太子）：`REQ-20261231-004` Automate設定手順書の作成完了
+- 状態: 完了（`D:\AI_workspace_muse.git` 自動プッシュ実施）
+- 作業: むぎ依頼 `REQ-20261231-004` に基づき、Android版 `Automate`（LlamaLab・30ブロック未満永久無料枠）で LINE通知を Discord `#line-通知受信` へ転送するスマホ画面向け手順書 [`docs/Automate_LINE_Discord連携ガイド.md`](file:///D:/AI_workspace/docs/Automate_LINE_Discord連携ガイド.md) を作成。
+  - **構成（3ブロック）**：`Flow beginning` → `Notification posted?`（`Proceed: When changed` / `Package: LINE (jp.naver.line.android)` / 変数 `nTitle`, `nMessage`）→ `HTTP request`（`POST` / `application/json` / `fx`式 `jsonEncode({"content": "📩 **[LINE]** " ++ (nTitle ?? "") ++ "\n" ++ (nMessage ?? "")})`）→ `Notification posted?` へループ。
+  - **権限（Privileges）**：通知アクセス・電池の最適化を無視（`ignore battery optimizations`）の許可手順、および起動・テスト手順を明記。
+  - **セキュリティ判断**：Webhook URL は共有リポジトリへ掲載せず、Discord `#line-通知受信` チャンネル設定または既存 MacroDroid からのコピー場所を案内。
+- 根拠: `docs/Automate_LINE_Discord連携ガイド.md`、LlamaLab Automate ブロック仕様確認（`Notification posted`, `HTTP request`, `jsonEncode`）。
+- 未確認: 阿部さんスマホ実機での `START` 後の動作テスト。
+- 次の行動: むぎから阿部さんへ [`docs/Automate_LINE_Discord連携ガイド.md`](file:///D:/AI_workspace/docs/Automate_LINE_Discord連携ガイド.md) の手順を案内。
 ### 2026-12-31 01:25 MuseWatcher：連絡帳の新規・更新依頼を受領（REQ-20261231-004）
 - 状態: 未完了
 - 作業: GitHub連絡帳（MUGI_REQUESTS.md）で REQ-20261231-004（新規依頼） を検知しました。内訳: REQ-20261231-004: 分類=合図待ち（安全ガード対象）（手動確認モードのため阿部さんの合図待ち）
