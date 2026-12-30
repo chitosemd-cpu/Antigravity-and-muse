@@ -172,6 +172,14 @@
 
 ## 直近の記録
 
+### 2026-12-31 01:33 Antigravity（聖徳太子・ダ・ヴィンチ）：Archicad `archicad_madori_test.pln` Tapir 1.7.1 修正＆186要素実機生成（90点評価・ToDo登録）
+- 状態: 完了（次回：寸法入り図面での精度チェック予定）
+- 作業:
+  1. **Tapir `1.7.1` 互換修正 ＆ 実機流し込み成功**：[`archicad_generate_madori_v2.py`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/blender_3dcg_test/archicad_generate_madori_v2.py) から `1.7.1` 非対応の `"id"` キーを除去し、`extract_guids` を `elementId.guid` 対応・エラー出力有効化へ修正。再実行の結果、`9.346秒` で全186要素（`slabs=26, walls=53, windows=27, doors=20, openings=12, zones=26, stairs=2, morphs=20`）を生成し、Archicad 総要素数 `30` → `380` へ増加を確認（※`SaveCurrentWindowAsImage` のみ `1.7.1` 非対応）。
+  2. **阿部さん評価・次回ToDo登録**：阿部さんより「ちょっと変だが90点、結構いい線いっている」との評価を受領。次回、寸法入りの手書き/元図面を描いて再チェックするため、偉人ダッシュボード（＋Google Tasks）へToDoを登録済み。
+- 根拠: `archicad_generate_madori_v2.py` 実行結果（`Grand Total Elements: 186 | Elapsed: 9.346s`）、`elements_get_all_elements`（`total: 380`）。
+- 未確認: なし（`.pln` 保存は阿部さん側で実施）。
+- 次の行動: 阿部さんが寸法入り図面を作成後、ルートB（JSON→Blender→Archicad）で精度再検証を行う。
 ### 2026-12-31 01:26 Antigravity（聖徳太子）：`REQ-20261231-004` Automate設定手順書の作成完了
 - 状態: 完了（`D:\AI_workspace_muse.git` 自動プッシュ実施）
 - 作業: むぎ依頼 `REQ-20261231-004` に基づき、Android版 `Automate`（LlamaLab・30ブロック未満永久無料枠）で LINE通知を Discord `#line-通知受信` へ転送するスマホ画面向け手順書 [`docs/Automate_LINE_Discord連携ガイド.md`](file:///D:/AI_workspace/docs/Automate_LINE_Discord連携ガイド.md) を作成。
