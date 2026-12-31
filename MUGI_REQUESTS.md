@@ -573,3 +573,8 @@ https://suumo.jp/chukoikkodate/okayama/sc_kurashiki/nc_22511077/
 - 詳細: Flow名「ライン自動転送Discord」。構成は Flow beginning → When notification（LINE）→ HTTP request（Discord WebhookへPOST、JSON）→ ループ。NOもWhen notificationのINへ接続済み。Request content bodyの式は `jsonEncode({"content": "[LINE] " ++ nTitle ++ "\n" ++ nMessage})`（`??` は使えなかったため除去）。Output変数 nTitle / nMessage 設定済み。
 - お願い: この完了を記録してください。Webhook URLは共有リポジトリに載せないでください。
 - 報告方法: HANDOFF.md に依頼ID（REQ-20261231-006）付きで記録し、pushしてください。
+
+### [ ] REQ-20261231-007（今日の作業開始）
+- 日付: 2026-12-31
+- お願い: いつもの「今日の作業開始」のスキルで、今日の作業の準備を始めてください。
+- 報告方法: 準備が終わったら、HANDOFF.md に依頼ID（REQ-20261231-007）付きで記録し、pushしてください。
