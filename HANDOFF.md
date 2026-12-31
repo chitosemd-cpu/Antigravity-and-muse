@@ -5,6 +5,22 @@
 
 ## 現在の引継ぎ
 
+- **【2027-01-01 04:09 作業終了記録】オルソ村オンライン目視確認（完全版Excel）・リマインド登録・Kopia初回フルバックアップ完了（`exit=0`）**：
+  - **オルソ村（TMS）最新データ確認・`手技療法1228.zip` 回収**：
+    - 12/24修正データ10ワールド（`VKT_VILLAGE_1224`・`VKT_GYM_1224`・`VKT_LM_FUKUSHI_1224`・旅館3・病院4）はすべて `02_ワールド情報/Unityデータ/VketCoud_Unityデータ/` へ正本差し替え済み（`Unity 2022.3.60f1` 確認済み）。
+    - 小幡様からの `手技療法1228.zip`（`3,587,138,066` B / ZIPヘッダ `504B0304` / 40,041エントリ / 期限 1/2）をダウンロード検証し、Dドライブ空き容量保護のため一時的に `C:\Users\inaka\Downloads\手技療法1228.zip` へ退避完了（D空き `12.21 GB` / C空き `66.06 GB`）。
+  - **Kopia タイムマシン構築（`D:\` 全体 ➔ `\\ls720dd25\usbdisk3\AI_workspace_kopia`）**：
+    - ポータブル版 Kopia `v0.23.1` を `D:\AI_workspace\apps\kopia\` へ導入し、NAS外付けUSB（`\\ls720dd25\usbdisk3`、空き約 `6.87 TiB`）へ暗号化リポジトリを作成。
+    - スクリプト [`kopia-d-backup.ps1`](file:///D:/AI_workspace/scripts/tools/kopia-d-backup.ps1)・復元UIランチャー [`kopia-ui.bat`](file:///D:/AI_workspace/scripts/tools/kopia-ui.bat)・日次タスク `AI_Nightly_Kopia_Backup`（毎日 `01:30`）を整備（日次30・週次12・月次12・年次2、`zstd-fastest`、キャッシュ上限計550MB）。
+    - **2027-01-01 02:21:58 に初回スナップショット完了（`END exit=0`・担当統合：⚡ 平賀源内）**：`D:\` 全体（`394.3 GB` / `1,018,302` ファイル / `73,283` ディレクトリ）を所要 `9h56m28s` でバックアップ完了、NAS側圧縮後 **`190.84 GB`**（スナップショットID `9f9ca130c8b805fe8c17b53afc60ea5a` / [`kopia-d-backup.log`](file:///D:/AI_workspace/_archive/backup/kopia-d-backup.log)）。既存の [`nightly-d-backup.ps1`](file:///D:/AI_workspace/scripts/tools/nightly-d-backup.ps1) は [`kopia-ui.bat`](file:///D:/AI_workspace/scripts/tools/kopia-ui.bat) 復元確認・一本化判断まで維持。
+  - **要修復（NTFS破損検知）**：走査時に旧 `20261214_TMS修正データ\03_栄養療法_修正`・`04_病院1階病棟_修正`（24箇所）および `_archive\TMS_旧ワールド退避_20261225\地域医療-福祉\SakuraNoSatoVKET\Library\Artifacts\11` で読み取り不能エラーを確認（Kopiaは除外設定済み、後日 `chkdsk D: /f` 推奨）。
+  - **既存公開ワールド（オンライン）目視確認完了＆毎月末定例ルール化**：
+    - 全7公開ワールド（`trAv06aI` オルソ村メイン＋6施設）をゲスト入室で目視確認し、3視点×7＝21枚＋阿部さん指摘7枚のスクショを保存（[`20261231_既存公開ワールド目視確認報告書_全7ワールド3視点版.xlsx`](file:///D:/AI_workspace/projects/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1/%E3%83%A1%E3%82%BF%E3%83%90%E3%83%BC%E3%82%B9_%E3%82%AA%E3%83%AB%E3%82%BD%E6%9D%91%E4%BF%9D%E5%AE%88/%E7%9B%AE%E8%A6%96%E7%A2%BA%E8%AA%8D%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88_20261231/20261231_%E6%97%A2%E5%AD%98%E5%85%AC%E9%96%8B%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E7%9B%AE%E8%A6%96%E7%A2%BA%E8%AA%8D%E5%A0%B1%E5%91%8A%E6%9B%B8_%E5%85%A87%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%893%E8%A6%96%E7%82%B9%E7%89%88.xlsx) / Googleスプレッドシート `151e4HsA9zbt2AuUF2lZZTVYhgFGDGuDims2y_Vhl-UQ`）。
+    - **今回のオンライン点検で挙がった主な確認・改修対象**（詳細は [`メタバース_オルソ村保守/現在地.md`](file:///D:/AI_workspace/projects/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1/%E3%83%A1%E3%82%BF%E3%83%90%E3%83%BC%E3%82%B9_%E3%82%AA%E3%83%AB%E3%82%BD%E6%9D%91%E4%BF%9D%E5%AE%88/%E7%8F%BE%E5%9C%A8%E5%9C%B0.md)）：①オルソ村メイン（山・家浮き、手技療法リンクなし、KAIGO上空▶箱等）、②休息療法（格子戸コライダー不足・掲示物左右反転）、③福祉（ガラス戸コライダー不足・厨房ドア閉鎖・初期視点向き）、④栄養療法（外壁コライダー不足）、⑤病院（床埋まり・地域医療全体が重め）、⑥冨浪様ヒアリング（サンプルテキスト/動画、NPCセリフ、`yukiko`共同編集者招待）。
+    - **毎月末に同様の目視確認＆画像付きExcel＆スプレッドシートを作成する運用**を [`vket-cloud-maintenance/SKILL.md`](file:///D:/AI_workspace/.agents/skills/02_%E8%87%AA%E7%A4%BE%E4%BA%8B%E6%A5%AD%E3%83%BB%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/vket-cloud-maintenance/SKILL.md) へ明文化済み。
+  - **【ムギへの依頼・リマインド（2027-01-02 実施）】**：元日のためトナミ（冨浪）様への連絡はまだ1件も送信していません。**明日 1/2（金）** に、阿部さんへ「トナミ様へ `20261231_既存公開ワールド目視確認報告書_完全版.xlsx` と確認事項・Vket共同編集者（`yukiko`）招待依頼を送付する」リマインドをお願いします（`dec_117`・Googleカレンダー `2027-01-02 09:00` 登録済み）。
+  - **次の行動**：①Kopia初回完了（[`kopia-d-backup.log`](file:///D:/AI_workspace/_archive/backup/kopia-d-backup.log) の `END exit=0`）＆ `kopia-ui.bat` 復元画面確認、②Dドライブ旧ZIP/旧作業コピー整理→受領済み12/24版・12/14栄養・`手技療法1228.zip`を1つずつ作業コピーしてUnityで上記課題を点検・修正・テスト枠アップ、③`taka2026` チームへ `yukiko` 共同編集者招待後・冨浪様ヒアリング反映後に本番アップ、④Kopia安定確認後に `nightly-d-backup.ps1` との一本化。
+
 - **【2026-12-25 02:53 作業終了記録】間取りレスキュー実物版＆Canva連携（真ん中のみMP4＋37.5秒脚本）・Instagram Graph API＋R2疎通・倉敷支部イラスト版チラシ・安城カジカワ `dec_112`・TMS修正データ解凍中**：
   - **間取りレスキュー動画・Canva連携（`REQ-20261224-001` 拡張完了）**：
     - Instagram（`CvOsYQDy8ew`）元画像＋阿部さんGemini清書（`gemini_clean_before.jpg` / `gemini_clean_after.jpg`）から実物版9:16動画 [`試作_間取りレスキュー_実物版_9x16_36s.mp4`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/試作_間取りレスキュー_実物版_9x16_36s.mp4)（4,244,268 B）およびCanva枠合成版 [`試作_間取りレスキュー_Canva枠合成_9x16_36s.mp4`](file:///D:/AI_workspace/projects/02_自社事業・マーケ/DIYリノベ_動画発信/試作_間取りレスキュー_REQ-20261224-001/試作_間取りレスキュー_Canva枠合成_9x16_36s.mp4)（4,221,450 B）を生成・目視確認完了。
